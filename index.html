@@ -423,16 +423,13 @@ body.portfolio-view .stories { opacity: 0; visibility: hidden; }
 .archive-scroll { overflow-y: auto; overscroll-behavior: contain; flex: 1; min-height: 0; padding: 28px 30px 40px; scrollbar-color: var(--archive-light) var(--archive-bg); }
 .archive-work-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 35px 23px; align-items: start; }
 .archive-work-grid .work-title { font-size: 16px; }
-.archive-series { display: flex; align-items: center; justify-content: space-between; gap: 16px 28px; flex-wrap: wrap; margin: 0 0 25px; padding: 18px clamp(16px, 3vw, 28px); border: 1px solid var(--archive-line); border-inline-start: 3px solid var(--archive-accent); border-radius: var(--archive-radius); background: var(--archive-surface); }
-.archive-series[hidden] { display: none; }
+.archive-series { margin: 0 0 25px; padding: 18px clamp(16px, 3vw, 28px); border: 1px solid var(--archive-line); border-inline-start: 3px solid var(--archive-accent); border-radius: var(--archive-radius); background: var(--archive-surface); }
 .archive-series h3 { margin: 0 0 5px; font-size: clamp(19px, 3vw, 29px); }
 .archive-series p { margin: 0; color: var(--archive-muted); font-size: 13px; line-height: 1.65; }
-.archive-series .archive-series-output { display: flex; align-items: baseline; gap: 10px; color: var(--archive-text); }
-.archive-series-output strong { color: var(--archive-accent); font-size: clamp(26px, 4vw, 39px); line-height: 1; }
-.archive-work-grid .work-card.is-series-episode .work-media { max-height: 350px; }
+.archive-work-grid:has(> .is-series-episode) { max-width: 760px; margin-inline: auto; }
+.archive-work-grid .work-card.is-portrait.is-series-episode .work-media { width: 100%; aspect-ratio: 9 / 16; max-height: none; }
 @media (max-width: 560px) {
   .archive-work-grid:has(> .is-series-episode) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .archive-work-grid:has(> .is-series-episode) > :not(.is-series-episode) { grid-column: 1 / -1; }
   .is-series-episode .work-action { left: 6px; bottom: 7px; padding: 5px 6px; font-size: 10px; }
   .is-series-episode .work-duration { right: 6px; bottom: 12px; font-size: 10px; }
   .is-series-episode .work-case-link { display: none; }
@@ -563,10 +560,11 @@ body.portfolio-view .stories { opacity: 0; visibility: hidden; }
 .folder-back { position:absolute; inset:13% 0 0; background:var(--folder-back); border:1px solid var(--folder-line); border-radius:7px 12px 12px 12px; transform:rotate(2deg); box-shadow:0 22px 42px var(--folder-shadow); }
 .folder-back::before { content:""; position:absolute; top:-14%; left:0; width:38%; height:18%; border-radius:8px 14px 0 0; background:var(--folder-back); }
 .folder-tabs { position:absolute; display:flex; align-items:flex-end; inset:0 4% 0 5%; gap:2%; pointer-events:none; }
-.folder-tabs i { position:relative; z-index:2; align-self:flex-start; margin-top:7%; width:24%; height:65%; padding:8px 0; font-style:normal; font-size:10px; text-align:center; background:var(--folder-paper); color:var(--folder-ink); border:1px solid var(--folder-line); border-radius:6px 6px 0 0; transform:rotate(-2deg); }
+.folder-tabs i { position:relative; z-index:2; align-self:flex-start; margin-top:7%; flex:1; min-width:0; height:65%; padding:8px 0; font-style:normal; font-size:10px; text-align:center; background:var(--folder-paper); color:var(--folder-ink); border:1px solid var(--folder-line); border-radius:6px 6px 0 0; transform:rotate(-2deg); }
 .folder-tabs i:nth-child(2) { margin-top:5%; background:var(--folder-tab); color:var(--folder-paper); }
 .folder-tabs i:nth-child(3) { margin-top:8%; transform:rotate(3deg); }
 .folder-tabs i:nth-child(4) { margin-top:6%; background:var(--folder-ink); color:var(--folder-paper); }
+.folder-tabs i:nth-child(5) { margin-top:8%; background:#6e536f; color:var(--folder-paper); transform:rotate(3deg); }
 .folder-front { position:absolute; z-index:3; inset:23% 0 0; padding:17px 21px 13px 39px; border:1px solid var(--folder-line); border-radius:5px 7px 12px 12px; color:var(--folder-ink); background:var(--folder-front); box-shadow:inset 0 2px 0 var(--folder-line),0 18px 35px var(--folder-shadow); transform:perspective(900px) rotateX(-9deg); transform-origin:bottom; transition:transform .6s var(--folder-ease); }
 .folder-label { display:block; font-size:10px; font-weight:700; letter-spacing:.03em; }
 .folder-front strong { display:block; margin-top:10px; font-family:var(--font-display); font-size:clamp(33px,3.6vw,49px); letter-spacing:-.025em; line-height:1.02; }
@@ -585,8 +583,8 @@ body.portfolio-view .stories { opacity: 0; visibility: hidden; }
 .folder-dialog-heading p { margin:13px 0 0; font-size:12px; line-height:1.7; max-width:420px; opacity:.8; }
 .folder-close { display:flex; align-items:center; gap:13px; white-space:nowrap; min-height:44px; padding:5px 14px; background:var(--folder-ink); color:var(--folder-paper); border:1px solid var(--folder-line); border-radius:999px; font-size:12px; }
 .folder-close span { font-size:23px; }
-.folder-categories { position:absolute; z-index:3; top:26dvh; left:max(6vw,24px); right:max(6vw,24px); display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(13px,2.3vw,36px); align-items:center; max-width:1150px; margin:auto; perspective:1200px; }
-.folder-category { min-width:0; padding:7px; border-radius:8px; background:var(--folder-paper); color:var(--folder-ink); border:1px solid var(--folder-line); box-shadow:0 18px 35px var(--folder-shadow); opacity:0; transform:translate3d(calc((1.5 - var(--card-order)) * 75px),24dvh,0) scale(.22) rotate(0); transition:transform .64s var(--folder-ease),opacity .32s ease; pointer-events:none; text-align:left; }
+.folder-categories { position:absolute; z-index:3; top:26dvh; left:max(6vw,24px); right:max(6vw,24px); display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:clamp(10px,1.7vw,28px); align-items:center; max-width:1250px; margin:auto; perspective:1200px; }
+.folder-category { min-width:0; padding:7px; border-radius:8px; background:var(--folder-paper); color:var(--folder-ink); border:1px solid var(--folder-line); box-shadow:0 18px 35px var(--folder-shadow); opacity:0; transform:translate3d(calc((2 - var(--card-order)) * 75px),24dvh,0) scale(.22) rotate(0); transition:transform .64s var(--folder-ease),opacity .32s ease; pointer-events:none; text-align:left; }
 .is-open .folder-category { opacity:1; transform:translate3d(0,0,0) scale(1) rotate(var(--card-angle)); transition-delay:calc(100ms + var(--card-order) * 55ms); pointer-events:auto; }
 .folder-card-picture { display:block; aspect-ratio:1.34; max-height:26dvh; overflow:clip; border-radius:3px; background:var(--folder-ink); }
 .folder-card-picture img { width:100%; height:100%; display:block; object-fit:cover; }
@@ -1858,13 +1856,15 @@ body[data-site-chapter=gallery] .footer .clock{visibility:hidden}
 
 </style>
   <style data-source="folder-type.css">
-/* finesse · component: four category typography · register=brand
+/* finesse · component: category typography · register=brand
  * tokens: inherited folder paper/ink/front · silhouette: label + editorial index
  * Photo hierarchy retained; custom bilingual proportions, not reference lettering. */
 .folder-category{--card-accent:var(--folder-front);border-radius:5px;}
 .folder-category:nth-child(2){--card-accent:#65756a;}
 .folder-category:nth-child(3){--card-accent:#476b78;}
 .folder-category:nth-child(4){--card-accent:#8d5942;}
+.folder-category[data-folder-category="vertical-drama"]{--card-accent:#6e536f;}
+.folder-category[data-folder-category="vertical-drama"] .folder-card-picture img { object-position: 50% 32%; }
 .folder-tabs i{font-family:var(--font-body);font-weight:800;font-size:clamp(8px,.72vw,10px);letter-spacing:.015em;line-height:1.15;white-space:nowrap;}
 .folder-card-picture{width:100%;border-radius:2px;}
 .folder-card-caption{position:relative;padding:0 12px 14px;gap:0;}
@@ -1901,6 +1901,11 @@ body[data-site-chapter=gallery] .footer .clock{visibility:hidden}
   .folder-card-type .folder-card-index{font-size:21px;}
   .folder-card-type .folder-card-english{font-size:21px;}
   .folder-card-caption .folder-card-note{display:none;}
+}
+@media (min-width: 701px), (orientation: landscape) {
+  .folder-categories .folder-card-type { gap: 5px; }
+  .folder-categories .folder-card-index { font-size: clamp(17px, 2.2vw, 37px); }
+  .folder-categories .folder-card-english { font-size: clamp(13px, 2.15vw, 34px); }
 }
 
 </style>
@@ -2895,7 +2900,7 @@ body.main3-story #scroll-track{height:calc(var(--duration,14.6)*100vh)}
     padding: 6% 7% 5% 14%;
   }
   .main3-story #portfolio .folder-front strong { margin: 0; }
-  .main3-story #portfolio .folder-tabs i { font-size: clamp(10px,.95vw,16px); }
+  .main3-story #portfolio .folder-tabs i { font-size: clamp(8px,.82vw,11px); }
   .main3-story #portfolio .folder-label { font-size: clamp(10px,.8vw,13px); }
   .main3-story #portfolio .folder-bottom {
     margin-top: 0;
@@ -3315,6 +3320,20 @@ body.is-touch-layout .folder-dialog.is-open .folder-category {
 }
 
 body.is-touch-layout .folder-card-description { display: none; }
+@media (orientation: portrait) {
+  body.is-touch-layout .folder-category[data-folder-category="vertical-drama"] {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(90px, 1fr) minmax(0, 2fr);
+    align-items: center;
+    gap: 10px;
+  }
+  body.is-touch-layout .folder-category[data-folder-category="vertical-drama"] .folder-card-picture {
+    aspect-ratio: 1.25;
+    max-height: 108px;
+  }
+  body.is-touch-layout .folder-category[data-folder-category="vertical-drama"] .folder-card-title { margin-top: 0; }
+}
 
 body.is-touch-layout #folder-portal {
   display: none;
@@ -3396,7 +3415,7 @@ body.is-touch-layout .player-hint { display: none; }
   body.is-touch-layout #folder-home { justify-self: start; align-self: end; }
   body.is-touch-layout #folder-home .folder-mover { width: clamp(156px,43dvh,235px); }
   body.is-touch-layout:is([data-site-chapter="folder"],[data-site-chapter="contact"]) .footer { display: none; }
-  body.is-touch-layout .folder-categories { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 10px; }
+  body.is-touch-layout .folder-categories { grid-template-columns: repeat(5,minmax(0,1fr)); gap: 10px; }
   body.is-touch-layout .folder-dialog-heading { align-items: center; }
   body.is-touch-layout .folder-dialog-actions { flex-direction: row; }
   body.is-touch-layout .folder-dialog-heading h2 { max-width: none; }
@@ -3615,16 +3634,16 @@ body.is-touch-layout .player-action-row :is(button,.player-original) { padding-i
         <path class="folder-scene-slash"/>
       </svg>
     </div>
-    <div class="folder-scene-heading"><h2><span>THE FILM</span> <span>ARCHIVE</span></h2><p>23 部影像作品，按四个方向归档。<br>Open a folder to watch the films.</p><div class="folder-editorial"><span>23 FILMS / 4 DIRECTIONS</span><button type="button" data-gallery-go>继续滚动，进入作品预览 ↓</button></div></div>
+    <div class="folder-scene-heading"><h2><span>THE FILM</span> <span>ARCHIVE</span></h2><p>27 部影像作品，按五个方向归档。<br>Open a folder to watch the films.</p><div class="folder-editorial"><span>27 FILMS / 5 DIRECTIONS</span><button type="button" data-gallery-go>继续滚动，进入作品预览 ↓</button></div></div>
     <div class="folder-mobile-art" aria-hidden="true">
       <span>03</span>
       <img src="media/scene-art/folder-mobile.webp" alt="" decoding="async">
     </div>
-    <span id="archive-total" class="sr-only">23 部影像 · 4 个分类 · 1 个可玩作品</span>
+    <span id="archive-total" class="sr-only">27 部影像 · 5 个分类 · 1 个可玩作品</span>
     <div id="folder-home">
       <div class="folder-mover" id="folder-mover">
         <button class="film-folder" id="folder-trigger" type="button" aria-haspopup="dialog" aria-controls="folder-dialog" aria-expanded="false" aria-label="展开作品文件夹">
-          <span class="folder-tabs" aria-hidden="true"><i>动漫</i><i>仿真人</i><i>游戏选关</i><i>实拍合成</i></span>
+          <span class="folder-tabs" aria-hidden="true"><i>动漫</i><i>仿真人</i><i>游戏选关</i><i>实拍合成</i><i>短剧</i></span>
           <span class="folder-back" aria-hidden="true"></span>
           <span class="folder-front"><span class="folder-sprockets" aria-hidden="true"></span><span class="folder-label">代阳 · 影像档案</span><strong>VISION<br>ARCHIVE.</strong><span class="folder-bottom"><span>打开作品</span><span class="folder-arrow" aria-hidden="true">↗</span></span></span>
         </button>
@@ -3633,7 +3652,7 @@ body.is-touch-layout .player-action-row :is(button,.player-original) { padding-i
   </main>
   <dialog class="folder-dialog" id="folder-dialog" aria-labelledby="folder-dialog-title" aria-describedby="folder-dialog-description">
     <header class="folder-dialog-heading"><div><h2 id="folder-dialog-title">PICK A CATEGORY</h2><p id="folder-dialog-description">选择一个方向，查看作品封面与制作看板。</p></div><div class="folder-dialog-actions"><button class="folder-case-link" type="button" data-case="shen">三个精选案例 ↗</button><button class="folder-close" id="folder-close" type="button" aria-label="收起作品文件夹">收起文件夹 <span aria-hidden="true">×</span></button></div></header>
-    <nav class="folder-categories" id="folder-categories" aria-label="四类作品"></nav>
+    <nav class="folder-categories" id="folder-categories" aria-label="五类作品"></nav>
     <div id="folder-portal"></div>
     <p class="folder-key-hint">点击类别查看作品 · ESC 收起</p>
   </dialog>
@@ -3678,7 +3697,7 @@ body.is-touch-layout .player-action-row :is(button,.player-original) { padding-i
       </section>  </dialog>
 
   <dialog class="archive-dialog" id="archive-dialog" aria-labelledby="archive-title" aria-describedby="archive-description">
-    <div class="dialog-shell"><header class="dialog-header"><div><h2 id="archive-title">作品分类</h2><p id="archive-description">点击作品，有声大窗观看。</p></div><button class="dialog-close" id="archive-close" type="button" aria-label="关闭作品分类">×</button></header><nav class="category-tabs" id="category-tabs" aria-label="切换作品分类"></nav><div class="archive-scroll" id="archive-scroll"><section class="archive-series" id="archive-series" aria-labelledby="archive-series-title" hidden><div><h3 id="archive-series-title">《一夜变老》</h3><p>仿真人竖屏短剧 · 第 49 集与第 80 集完整成片</p></div><p class="archive-series-output"><strong>80 集</strong><span>单人独立制作</span></p></section><div class="game-card" id="game-card" hidden><div><h3>可玩作品 · 已上线小程序</h3><p>把多条故事短片整合成可操作的选关体验，用户可在小程序内自行选择故事和关卡。</p></div><a class="game-link" id="game-link" href="https://spwinner.cdn.xiaojing.work/video_game/frame.html" target="_blank" rel="noopener noreferrer">打开游戏游玩 ↗</a></div><div class="archive-work-grid" id="archive-work-grid"></div></div></div>
+    <div class="dialog-shell"><header class="dialog-header"><div><h2 id="archive-title">作品分类</h2><p id="archive-description">点击作品，有声大窗观看。</p></div><button class="dialog-close" id="archive-close" type="button" aria-label="关闭作品分类">×</button></header><nav class="category-tabs" id="category-tabs" aria-label="切换作品分类"></nav><div class="archive-scroll" id="archive-scroll"><section class="archive-series" id="archive-series" aria-labelledby="archive-series-title" hidden><h3 id="archive-series-title">《一夜变老》</h3><p>选集观看 · 第 01、17、33、49、65、80 集</p></section><div class="game-card" id="game-card" hidden><div><h3>可玩作品 · 已上线小程序</h3><p>把多条故事短片整合成可操作的选关体验，用户可在小程序内自行选择故事和关卡。</p></div><a class="game-link" id="game-link" href="https://spwinner.cdn.xiaojing.work/video_game/frame.html" target="_blank" rel="noopener noreferrer">打开游戏游玩 ↗</a></div><div class="archive-work-grid" id="archive-work-grid"></div></div></div>
   </dialog>
 
   <dialog class="case-dialog" id="case-dialog" aria-labelledby="case-dialog-label">
@@ -4889,9 +4908,65 @@ window.DY_PORTFOLIO = {
       "localPlayback": true
     },
     {
+      "id": "yiyebianlao-ep01",
+      "category": "vertical-drama",
+      "categoryLabel": "竖屏短剧",
+      "series": "yiyebianlao",
+      "title": "《一夜变老》第 01 集",
+      "duration": 72.31,
+      "hasAudio": true,
+      "preview": "media/works/yiyebianlao-ep01-preview.mp4",
+      "full": "media/mobile/yiyebianlao-ep01.mp4",
+      "mobileSource": "media/mobile/yiyebianlao-ep01-720.mp4",
+      "poster": "media/work-covers/yiyebianlao-ep01.webp",
+      "portrait": true,
+      "fullBytes": 31760920,
+      "previewBytes": 515269,
+      "shotTimes": [13.5, 31.5, 64],
+      "previewStart": 0,
+      "localPlayback": true
+    },
+    {
+      "id": "yiyebianlao-ep17",
+      "category": "vertical-drama",
+      "categoryLabel": "竖屏短剧",
+      "series": "yiyebianlao",
+      "title": "《一夜变老》第 17 集",
+      "duration": 69.92,
+      "hasAudio": true,
+      "preview": "media/works/yiyebianlao-ep17-preview.mp4",
+      "full": "media/mobile/yiyebianlao-ep17.mp4",
+      "poster": "media/work-covers/yiyebianlao-ep17.webp",
+      "portrait": true,
+      "fullBytes": 19724208,
+      "previewBytes": 306935,
+      "shotTimes": [6, 31.5, 59],
+      "previewStart": 0,
+      "localPlayback": true
+    },
+    {
+      "id": "yiyebianlao-ep33",
+      "category": "vertical-drama",
+      "categoryLabel": "竖屏短剧",
+      "series": "yiyebianlao",
+      "title": "《一夜变老》第 33 集",
+      "duration": 67.94,
+      "hasAudio": true,
+      "preview": "media/works/yiyebianlao-ep33-preview.mp4",
+      "full": "media/mobile/yiyebianlao-ep33.mp4",
+      "mobileSource": "media/mobile/yiyebianlao-ep33-720.mp4",
+      "poster": "media/work-covers/yiyebianlao-ep33.webp",
+      "portrait": true,
+      "fullBytes": 29840052,
+      "previewBytes": 417242,
+      "shotTimes": [22.5, 41, 60],
+      "previewStart": 0,
+      "localPlayback": true
+    },
+    {
       "id": "yiyebianlao-ep49",
-      "category": "realistic",
-      "categoryLabel": "仿真人",
+      "category": "vertical-drama",
+      "categoryLabel": "竖屏短剧",
       "series": "yiyebianlao",
       "title": "《一夜变老》第 49 集",
       "duration": 63.51,
@@ -4907,9 +4982,27 @@ window.DY_PORTFOLIO = {
       "localPlayback": true
     },
     {
+      "id": "yiyebianlao-ep65",
+      "category": "vertical-drama",
+      "categoryLabel": "竖屏短剧",
+      "series": "yiyebianlao",
+      "title": "《一夜变老》第 65 集",
+      "duration": 74.52,
+      "hasAudio": true,
+      "preview": "media/works/yiyebianlao-ep65-preview.mp4",
+      "full": "media/mobile/yiyebianlao-ep65.mp4",
+      "poster": "media/work-covers/yiyebianlao-ep65.webp",
+      "portrait": true,
+      "fullBytes": 13459965,
+      "previewBytes": 318809,
+      "shotTimes": [14, 33, 58.5],
+      "previewStart": 0,
+      "localPlayback": true
+    },
+    {
       "id": "yiyebianlao-ep80",
-      "category": "realistic",
-      "categoryLabel": "仿真人",
+      "category": "vertical-drama",
+      "categoryLabel": "竖屏短剧",
       "series": "yiyebianlao",
       "title": "《一夜变老》第 80 集",
       "duration": 76.51,
@@ -5261,7 +5354,8 @@ window.DY_CASES = [
     { id:'anime', name:'动漫', note:'角色与故事', cover:'anime-07' },
     { id:'realistic', name:'仿真人', note:'人物与品牌画面', cover:'realistic-04' },
     { id:'interactive', name:'游戏选关', note:'互动视频与可玩作品', cover:'interactive-04' },
-    { id:'live', name:'真人结合实拍', note:'实拍与视觉合成', cover:'live-01' }
+    { id:'live', name:'真人结合实拍', note:'实拍与视觉合成', cover:'live-01' },
+    { id:'vertical-drama', name:'竖屏短剧', note:'系列短剧', cover:'yiyebianlao-ep80' }
   ];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const fine = matchMedia('(hover:hover) and (pointer:fine)');
@@ -5387,11 +5481,12 @@ window.DY_CASES = [
     stopHoverPreview();
     grid.replaceChildren();
     const selectedItems=items.filter(item=>item.category===id);
+    const countUnit=id==='vertical-drama'?'集成片':'部视频';
     document.getElementById('archive-title').textContent=selected.name;
-    document.getElementById('archive-description').textContent=`${selectedItems.length} 部视频 · 点击查看作品看板`;
+    document.getElementById('archive-description').textContent=`${selectedItems.length} ${countUnit} · 点击查看作品看板`;
     document.querySelectorAll('[data-category-tab]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.categoryTab===id)));
     document.getElementById('game-card').hidden=id!=='interactive';
-    document.getElementById('archive-series').hidden=id!=='realistic';
+    document.getElementById('archive-series').hidden=id!=='vertical-drama';
     selectedItems.forEach(item=>grid.append(makeWork(item)));
     document.getElementById('archive-scroll').scrollTop=0;
   }
@@ -5586,9 +5681,9 @@ window.DY_CASES = [
   });
   window.DYPortfolio = Object.freeze({openArchive, openPlayer, canPlay, lockPage, unlockPage, bindHoverPreview, stopHoverPreview});
   if(new URLSearchParams(location.search).get('view')==='yiyebianlao'){
-    requestAnimationFrame(()=>openArchive('realistic'));
+    requestAnimationFrame(()=>openArchive('vertical-drama'));
   }
-  document.getElementById('archive-total').textContent=`${items.length} 部影像 · 4 个分类 · 1 个可玩作品`;
+  document.getElementById('archive-total').textContent=`${items.length} 部影像 · ${categories.length} 个分类 · 1 个可玩作品`;
   document.querySelectorAll('[data-open-about]').forEach(button=>button.addEventListener('click',()=>{
     returnFocus=document.activeElement;lockPage();aboutDialog.showModal();document.getElementById('about-close').focus();
   }));
@@ -5954,18 +6049,20 @@ window.DY_CASES = [
   const stories=[...document.querySelectorAll('.story')];
   const categories=[
     {id:'anime',title:'动漫',english:'ANIME',note:'CHARACTER / NARRATIVE',subtitle:'角色、情绪与镜头叙事',cover:'anime-04'},
-    {id:'realistic',title:'仿真人',english:'HUMAN',note:'PORTRAIT / BRAND FILM',subtitle:'《一夜变老》· 独立制作 80 集',cover:'realistic-01'},
+    {id:'realistic',title:'仿真人',english:'HUMAN',note:'PORTRAIT / BRAND FILM',subtitle:'人物表现与品牌影像',cover:'realistic-01'},
     {id:'interactive',title:'游戏选关',english:'PLAY',note:'STORY / INTERACTION',subtitle:'选择你的故事 · 可直接游玩',cover:'interactive-05'},
-    {id:'live',title:'实拍合成',english:'HYBRID',note:'LIVE ACTION / VFX',subtitle:'让现实与想象同框',cover:'live-01'}
+    {id:'live',title:'实拍合成',english:'HYBRID',note:'LIVE ACTION / VFX',subtitle:'让现实与想象同框',cover:'live-01'},
+    {id:'vertical-drama',title:'竖屏短剧',english:'DRAMA',note:'VERTICAL SERIES',subtitle:'《一夜变老》 · 精选分集',cover:'yiyebianlao-ep80'}
   ];
   let lastStory='',currentProgress=0,closing=false,closeTimer=0,openingFrame=0,restoredFocus=null,folderOrigin=null;
   categories.forEach((entry,index)=>{
     const item=data.items.find(work=>work.id===entry.cover);
     const count=data.items.filter(work=>work.category===entry.id).length;
+    const unit=entry.id==='vertical-drama'?'集成片':'部作品';
     const button=document.createElement('button');
     button.type='button';button.className='folder-category';button.dataset.folderCategory=entry.id;
-    button.style.setProperty('--card-order',index);button.style.setProperty('--card-angle',`${[-5,-1,2,5][index]}deg`);
-    button.setAttribute('aria-label',`${entry.title}，${count} 部视频${entry.id==='interactive'?'及可玩游戏':''}`);
+    button.style.setProperty('--card-order',index);button.style.setProperty('--card-angle',`${[-5,-2,0,2,5][index]}deg`);
+    button.setAttribute('aria-label',`${entry.title}，${count} ${unit}${entry.id==='interactive'?'及可玩游戏':''}`);
     const img=document.createElement('img');img.dataset.cover=item.poster;img.alt='';img.decoding='async';img.width=720;img.height=720;
     const picture=document.createElement('span');picture.className='folder-card-picture';picture.append(img);
     const caption=document.createElement('span');caption.className='folder-card-caption';
@@ -5977,7 +6074,7 @@ window.DY_CASES = [
     headline.append(number,english);
     const note=document.createElement('span');note.className='folder-card-note';note.textContent=entry.note;
     const subtitle=document.createElement('span');subtitle.textContent=entry.subtitle;
-    const meta=document.createElement('small');meta.textContent=`${count} 部作品${entry.id==='interactive'?' + 可玩游戏':''}  ↗`;
+    const meta=document.createElement('small');meta.textContent=`${count} ${unit}${entry.id==='interactive'?' + 可玩游戏':''}  ↗`;
     subtitle.className='folder-card-description';
     caption.append(title,headline,note,subtitle,meta);button.append(picture,caption);
     button.addEventListener('click',()=>portfolio.openArchive(entry.id));categoryGrid.append(button);
@@ -6351,7 +6448,11 @@ window.DY_DESIGNS={
     'anime-06':["《欺诈师》剧情短片","以人物之间的对抗为主要内容，用场景和镜头交代人物关系及冲突。剪辑按人物对峙和线索出现的先后推进，使观众能判断每一段是谁在行动、对方如何回应。",[["人物站位","先明确同一场景内人物的位置和视线方向，让多人镜头与单人镜头能相互对应。"],["线索顺序","把关键表情或动作放在有对应关系的前后镜头中，控制观众获得信息的先后。"]],[["场景交代","用全景建立人物和环境的位置关系，再切入角色，减少切换时对行动主体的误判。"],["对峙推进","交替使用人物行动与对方反应组织剪辑，使线索和人物判断能一段接一段展开。"]]],
     'anime-07':["《渡灵人》奇幻叙事短片","通过环境与人物动作交代奇幻设定，并呈现角色在不同场景中的行动。环境镜头交代行动地点与场景变化，人物镜头补充角色做了什么，以及动作如何接到下一段。",[["场景信息","每次切换环境时，先交代角色处于哪里，再呈现他在该场景中的行动。"],["角色动作","角色镜头突出姿态和动作方向，让观众能顺着行动理解场景之间的关系。"]],[["建立场景","用环境镜头说明位置、尺度和出入口，再把叙事重点转向画面中的人物。"],["推进情节","将人物行动放在镜头衔接处，通过动作变化提示下一段发生了什么。"]]],
     'realistic-01':["Keep 运动主题品牌短片","以戏曲演员从练习到登台为主线，围绕「坚持训练」制作活动传播内容。成片将训练过程与舞台呈现放在同一条叙事线里，把品牌活动的主题落实到人物的具体练习和登台动作上。",[["训练与登台","把反复练习和最终舞台呈现放在一条时间线上，让「坚持训练」直接对应演员的动作。"],["品牌露出","在人物练习相关的服装镜头中保留 Keep 标识，将品牌信息放在与运动主题有关的位置。"]],[["镜头安排","用服装细节、人物近景和练习动作交代演员的准备过程，再用登台画面呈现训练结果。"],["活动成片","将练习、准备和亮相组织成完整短片，可独立观看，已用于 Keep 活动传播。"]]],
+    "yiyebianlao-ep01":["系列开篇 · 第 01 集","从聚会上的人物对话进入故事，在暮色中的多人场面与人物特写之间切换。",[["开场交代","用同框与对视镜头呈现主要人物及彼此关系。"]],[["镜头衔接","以近景强调人物变化和反应，再切回环境镜头交代行动。"]]],
+    "yiyebianlao-ep17":["仿真人短剧 · 第 17 集","室内对话穿插玩偶、手部与人物的近景。",[["人物互动","通过视线、手势与人物反应呈现同一空间内的交流。"]],[["细节剪辑","用玩偶和手部动作衔接人物镜头，补充对白之外的信息。"]]],
+    "yiyebianlao-ep33":["仿真人短剧 · 第 33 集","围绕蓝色小瓶组织动作，在道具、人物反应与空间关系之间切换。",[["道具线索","在人物对话和动作中呈现小瓶，让观众能辨认线索。"]],[["室内调度","用近景和多人镜头交代不同角色的位置与反应。"]]],
     "yiyebianlao-ep49":["仿真人短剧 · 第 49 集","本集从室内人物对话展开，以道具特写和不同角色的反应推进冲突。",[["对话与反应","在对话、目光和表情之间切换，让人物的判断与反应能被看清。"]],[["景别与剪辑","用道具特写补充信息，再切回单人和多人镜头交代现场关系。"]]],
+    "yiyebianlao-ep65":["仿真人短剧 · 第 65 集","本集从车内对话接入室内探视，穿插不同人物的表情与群像镜头。",[["人物表演","用表情、视线和手部互动呈现谈话中的变化。"]],[["场景衔接","在车内、房间与户外场面之间切换，用动作与对话承接段落。"]]],
     "yiyebianlao-ep80":["仿真人短剧 · 第 80 集","本集以户外婚礼为主要场景，从多人互动进入仪式与人物收束。",[["多人场面","用中远景交代人物和环境，以近景呈现主要角色的表情与动作。"]],[["段落衔接","在婚礼仪式、宾客反应和人物特写之间组织镜头，完成最后一集的收束。"]]],
     'realistic-02':["东航航空品牌宣传片","以东航客机、上海城市地标和起飞镜头为主要内容，突出航空品牌与上海的关联。空中广角展示航行路线与城市环境，近景保留机身涂装和品牌标识，分别承担地点说明与品牌识别。",[["品牌识别","在能看清机身的镜头里保留东航涂装和标识，航行画面也要让观众辨认出品牌主体。"],["地点信息","上海地标与客机分别提供出发地和品牌信息，画面同时出现城市与飞机时需要保持主次。"]],[["景别分配","用空中远景交代飞机与城市的关系，以机身和舷窗等近景补充航空识别细节。"],["画面编排","以起飞、空中航行和近景细节组织段落，让上海地标、客机和飞行过程在成片中各有明确作用。"]]],
     'realistic-03':["《云间有约》婚礼先导片","以新人为画面主体，结合古建筑、山水和幻想场景，呈现东方主题的婚礼影像方案。片中用古建筑和自然环境交代故事背景，再切到新人的动作与同框镜头，保证人物仍是叙事主体。",[["新人主体","在古建筑、山水和大型幻想场景中始终保留新人的位置和行动，让环境细节服务于人物。"],["典礼用途","作为婚礼先导内容，优先交代新人及其共同行动，方便接入婚礼预热或现场开场。"]],[["环境铺垫","用景观全景先交代东方故事背景，在新人出现后切换到人物镜头，建立环境与人的关系。"],["情节连接","通过新人同框、人物行动和场景细节衔接不同段落，形成可单独观看的婚礼先导片。"]]],
@@ -6367,11 +6468,6 @@ window.DY_DESIGNS={
     'interactive-06':["声音触发的关卡影像","以响声和人物反应为主要内容，组织《雷霆叫声》的情节。声音出现前先交代人物和现场状况，声音出现后切入反应镜头，让观众能判断响声触发了什么变化。",[["声音线索","把响声设为片段的情节节点，重点交代响声发生前后的状态变化。"],["反应归属","声音出现后切到对应人物，让观众能判断谁听到了声音、该人物如何反应。"]],[["声音前的铺垫","先呈现人物和现场状况，使响声发生时能和此前的情境形成对应。"],["声音后的剪辑","把响声、反应镜头和后续动作按发生顺序排列，明确两段画面的因果关系。"]]],
     'live-01':["实拍镜头的特效合成","在原有演员表演上叠加剧情特效，并以原片和合成画面对照展示。对照版本保留相同的演员动作和机位，便于逐镜核对合成的覆盖范围，以及特效出现的时机是否与表演一致。",[["实拍表演保留","特效沿用原片的演员、机位和动作，合成画面仍要看清表演本身。"],["匹配位置与时机","核对特效与演员身体的位置关系、遮挡范围和出现时机，使效果服务于剧情动作。"]],[["在原镜头中合成","根据原片的人物动作与镜头变化安排效果，重点检查特效是否贴合实拍画面。"],["并排交付对照","同一机位和动作提供处理前后版本，客户可直接核对特效改动的位置、范围与时机。"]]],
     'live-02':["实拍素材替换与特效制作合集","展示城市时序变化、场景和服装替换，以及猫斯拉幻想镜头。分别展示单独换景、服装与背景同时调整、实拍与幻想角色合成，便于对照不同类型任务的处理结果。",[["换景与换装","保留实拍人物及动作，对照替换前后的服装轮廓、环境光线和人物位置。"],["幻想角色合成","把角色放在实拍环境中，控制体量、景深和位置关系，让画面有明确的空间参照。"]],[["分别呈现任务","合集展示单独换景、服装与场景同时替换，以及猫斯拉相关幻想镜头。"],["用原片核对改动","部分段落保留处理前后对照，可逐项查看人物动作是否保留、背景或服装具体改了哪里。"]]]
-  };
-  const seriesOutcome={
-    label:'系列制作规模',
-    headline:'《一夜变老》 · 单人独立制作 80 集',
-    detail:'作品集收录第 49 集与第 80 集两支完整成片。'
   };
   const outcomes={
     'live-01':{
@@ -6409,7 +6505,7 @@ window.DY_DESIGNS={
     const project=window.DY_CASES.find(c=>c.workId===item.id),c=copy[item.id];
     const shotSuffix=item.shotVersion?`?v=${item.shotVersion}`:'';
     const shots=project?project.shots:[.18,.5,.8].map((p,i)=>({title:['起段画面','中段画面','收束画面'][i],time:item.shotTimes?.[i]??Number((item.duration*p).toFixed(2)),image:`media/film-boards/${item.id}-${i+1}.jpg${shotSuffix}`}));
-    return [item.id,{line:c[0],summary:c[1],focus:c[2],method:c[3],project,shots,outcome:item.series==='yiyebianlao'?seriesOutcome:outcomes[item.id]}];
+    return [item.id,{line:c[0],summary:c[1],focus:c[2],method:c[3],project,shots,outcome:outcomes[item.id]}];
   }));
 })();
 
@@ -6430,6 +6526,7 @@ window.DY_DESIGNS={
   function render(item){
     window.DYPortfolio.stopHoverPreview();
     selected=item;const board=data[item.id],known=board.project,index=family().findIndex(w=>w.id===item.id);
+    const credit=item.series?'':'<p class="spread-credit">'+(known?'本人负责：脚本 / 分镜 / 生图 / 视频生成 / 剪辑 / 特效 / 声音':'作品为本人创作。')+'</p>';
     const outcome=board.outcome;
     const outcomeMarkup=outcome?[
       '<div class="spread-outcome">',
@@ -6437,7 +6534,7 @@ window.DY_DESIGNS={
       '<dd><strong>'+esc(outcome.headline)+'</strong><p>'+esc(outcome.detail)+'</p></dd>',
       '</div>'
     ].join(''):'';
-    content.innerHTML=`<article class="project-spread is-active"><header class="spread-heading"><div><p class="chapter-kicker">03 / FILM ARCHIVE · ${esc(item.categoryLabel)}</p><h2 id="film-board-title">${esc(known?.title||item.title)}</h2></div><p>${esc(known?.type||item.categoryLabel+'影像')}<br>${known?'正式客户项目'+(known.id==='effects'?'合集':'')+' · 全流程独立完成':'已收录成片 · 独立创作'}</p></header><div class="spread-main"><div class="spread-film"><button class="spread-play" id="film-board-play" type="button" aria-label="有声观看 ${esc(item.title)}"><img src="${esc(item.poster)}" alt=""><span class="spread-play-label"><span>↗</span>查看作品</span><span class="spread-preview-state">作品封面</span></button><div class="spread-shot-strip">${board.shots.map((s,i)=>`<button type="button" data-board-shot="${i}" aria-label="从${esc(s.title)}有声播放"><img src="${esc(s.image)}" alt="${esc(s.title)}，原成片画面"><span>${esc(s.title)} ↗</span></button>`).join('')}</div><p class="film-board-frame-note">关键画面来自原成片</p></div><aside class="spread-story"><p class="spread-statement">${esc(board.line)}</p><p class="spread-description">${esc(board.summary)}</p><dl>${outcomeMarkup}<div><dt>制作重点</dt><dd>${detailList(board.focus)}</dd></div><div><dt>制作与呈现</dt><dd>${detailList(board.method)}</dd></div></dl><button class="spread-case" id="film-board-more" type="button">${known?'打开完整制作案例':'打开完整成片'}<span>↗</span></button><p class="spread-credit">${known?'本人负责：脚本 / 分镜 / 生图 / 视频生成 / 剪辑 / 特效 / 声音':'作品为本人创作。'}</p></aside></div></article>`;
+    content.innerHTML=`<article class="project-spread is-active"><header class="spread-heading"><div><p class="chapter-kicker">03 / FILM ARCHIVE · ${esc(item.categoryLabel)}</p><h2 id="film-board-title">${esc(known?.title||item.title)}</h2></div><p>${esc(known?.type||item.categoryLabel+'影像')}<br>${known?'正式客户项目'+(known.id==='effects'?'合集':'')+' · 全流程独立完成':item.series?'系列选集 · 完整成片':'已收录成片 · 独立创作'}</p></header><div class="spread-main"><div class="spread-film"><button class="spread-play" id="film-board-play" type="button" aria-label="有声观看 ${esc(item.title)}"><img src="${esc(item.poster)}" alt=""><span class="spread-play-label"><span>↗</span>查看作品</span><span class="spread-preview-state">作品封面</span></button><div class="spread-shot-strip">${board.shots.map((s,i)=>`<button type="button" data-board-shot="${i}" aria-label="从${esc(s.title)}有声播放"><img src="${esc(s.image)}" alt="${esc(s.title)}，原成片画面"><span>${esc(s.title)} ↗</span></button>`).join('')}</div><p class="film-board-frame-note">关键画面来自原成片</p></div><aside class="spread-story"><p class="spread-statement">${esc(board.line)}</p><p class="spread-description">${esc(board.summary)}</p><dl>${outcomeMarkup}<div><dt>制作重点</dt><dd>${detailList(board.focus)}</dd></div><div><dt>制作与呈现</dt><dd>${detailList(board.method)}</dd></div></dl><button class="spread-case" id="film-board-more" type="button">${known?'打开完整制作案例':'打开完整成片'}<span>↗</span></button>${credit}</aside></div></article>`;
     const play=document.getElementById('film-board-play');
     window.DYPortfolio.bindHoverPreview(play,play,item);
     play.addEventListener('click',()=>window.DYPortfolio.openPlayer(selected));
