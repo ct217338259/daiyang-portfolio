@@ -423,9 +423,9 @@ body.portfolio-view .stories { opacity: 0; visibility: hidden; }
 .archive-scroll { overflow-y: auto; overscroll-behavior: contain; flex: 1; min-height: 0; padding: 28px 30px 40px; scrollbar-color: var(--archive-light) var(--archive-bg); }
 .archive-work-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 35px 23px; align-items: start; }
 .archive-work-grid .work-title { font-size: 16px; }
-.archive-series { display: grid; grid-template-columns: clamp(80px, 12vw, 144px) minmax(0, 1fr); align-items: center; gap: clamp(12px, 2vw, 23px); margin: 0 0 25px; padding: 15px clamp(13px, 3vw, 24px); border: 1px solid var(--archive-line); border-inline-start: 3px solid var(--archive-accent); border-radius: var(--archive-radius); background: var(--archive-surface); }
+.archive-series { display: grid; grid-template-columns: clamp(58px, 8vw, 76px) minmax(0, 1fr); align-items: center; gap: clamp(12px, 2vw, 23px); margin: 0 0 25px; padding: 15px clamp(13px, 3vw, 24px); border: 1px solid var(--archive-line); border-inline-start: 3px solid var(--archive-accent); border-radius: var(--archive-radius); background: var(--archive-surface); }
 .archive-series[hidden] { display: none; }
-.archive-series-cover { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; }
+.archive-series-cover { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: contain; border-radius: 4px; }
 .archive-series h3 { margin: 0 0 5px; font-size: clamp(19px, 3vw, 29px); }
 .archive-series p { margin: 0; color: var(--archive-muted); font-size: 13px; line-height: 1.65; }
 .archive-work-grid:has(> .is-series-episode) { max-width: 760px; margin-inline: auto; }
@@ -590,6 +590,8 @@ body.portfolio-view .stories { opacity: 0; visibility: hidden; }
 .is-open .folder-category { opacity:1; transform:translate3d(0,0,0) scale(1) rotate(var(--card-angle)); transition-delay:calc(100ms + var(--card-order) * 55ms); pointer-events:auto; }
 .folder-card-picture { display:block; aspect-ratio:1.34; max-height:26dvh; overflow:clip; border-radius:3px; background:var(--folder-ink); }
 .folder-card-picture img { width:100%; height:100%; display:block; object-fit:cover; }
+.folder-category[data-folder-category="vertical-drama"] .folder-card-picture { background: radial-gradient(ellipse at 50% 80%, #46294c, #171431 72%, #0e1228); }
+.folder-category[data-folder-category="vertical-drama"] .folder-card-picture img { object-fit:contain; }
 .folder-card-caption { display:flex; flex-direction:column; gap:8px; padding:17px 10px 13px; }
 .folder-card-caption strong { font-size:clamp(15px,1.5vw,22px); line-height:1.2; }
 .folder-card-caption>span { font-size:11px; line-height:1.5; }
@@ -1871,6 +1873,7 @@ body[data-site-chapter=gallery] .footer .clock{visibility:hidden}
 .folder-card-caption{position:relative;padding:0 12px 14px;gap:0;}
 .folder-card-caption .folder-card-title{align-self:flex-start;position:relative;z-index:1;margin:-15px 0 8px 0;padding:7px 12px 8px;border-radius:2px;background:var(--folder-ink);color:var(--folder-paper);box-shadow:3px 3px 0 var(--card-accent);font-family:var(--font-body);font-size:clamp(17px,1.5vw,23px);font-weight:800;letter-spacing:.07em;line-height:1.05;}
 .folder-card-caption .folder-card-type{display:flex;align-items:baseline;justify-content:space-between;gap:9px;width:100%;line-height:.98;}
+.folder-category[data-folder-category="vertical-drama"] .folder-card-title{margin-top:0;}
 .folder-card-type .folder-card-index{font-family:var(--font-display);font-size:clamp(26px,3.3vw,43px);line-height:1;color:transparent;-webkit-text-stroke:1px var(--folder-ink);letter-spacing:-.02em;}
 .folder-card-type .folder-card-english{font-family:var(--font-display);font-size:clamp(24px,3vw,40px);font-weight:400;line-height:1;letter-spacing:-.025em;}
 .folder-card-caption .folder-card-note{font-family:var(--font-body);font-size:8px;letter-spacing:.13em;line-height:1.45;padding:9px 0 8px;border-bottom:1px solid rgba(32,38,43,.23);}
@@ -3333,7 +3336,6 @@ body.is-touch-layout .folder-card-description { display: none; }
     aspect-ratio: 1.25;
     max-height: 108px;
   }
-  body.is-touch-layout .folder-category[data-folder-category="vertical-drama"] .folder-card-title { margin-top: 0; }
 }
 
 body.is-touch-layout #folder-portal {
@@ -3698,7 +3700,7 @@ body.is-touch-layout .player-action-row :is(button,.player-original) { padding-i
       </section>  </dialog>
 
   <dialog class="archive-dialog" id="archive-dialog" aria-labelledby="archive-title" aria-describedby="archive-description">
-    <div class="dialog-shell"><header class="dialog-header"><div><h2 id="archive-title">作品分类</h2><p id="archive-description">点击作品，有声大窗观看。</p></div><button class="dialog-close" id="archive-close" type="button" aria-label="关闭作品分类">×</button></header><nav class="category-tabs" id="category-tabs" aria-label="切换作品分类"></nav><div class="archive-scroll" id="archive-scroll"><section class="archive-series" id="archive-series" aria-labelledby="archive-series-title" hidden><img class="archive-series-cover" width="960" height="720" alt="" decoding="async"><div><h3 id="archive-series-title">《一夜变老》</h3><p>选集观看 · 第 01、17、33、49、65、80 集</p></div></section><div class="game-card" id="game-card" hidden><div><h3>可玩作品 · 已上线小程序</h3><p>把多条故事短片整合成可操作的选关体验，用户可在小程序内自行选择故事和关卡。</p></div><a class="game-link" id="game-link" href="https://spwinner.cdn.xiaojing.work/video_game/frame.html" target="_blank" rel="noopener noreferrer">打开游戏游玩 ↗</a></div><div class="archive-work-grid" id="archive-work-grid"></div></div></div>
+    <div class="dialog-shell"><header class="dialog-header"><div><h2 id="archive-title">作品分类</h2><p id="archive-description">点击作品，有声大窗观看。</p></div><button class="dialog-close" id="archive-close" type="button" aria-label="关闭作品分类">×</button></header><nav class="category-tabs" id="category-tabs" aria-label="切换作品分类"></nav><div class="archive-scroll" id="archive-scroll"><section class="archive-series" id="archive-series" aria-labelledby="archive-series-title" hidden><img class="archive-series-cover" width="720" height="1280" alt="" decoding="async"><div><h3 id="archive-series-title">《一夜变老》</h3><p>选集观看 · 第 01、17、33、49、65、80 集</p></div></section><div class="game-card" id="game-card" hidden><div><h3>可玩作品 · 已上线小程序</h3><p>把多条故事短片整合成可操作的选关体验，用户可在小程序内自行选择故事和关卡。</p></div><a class="game-link" id="game-link" href="https://spwinner.cdn.xiaojing.work/video_game/frame.html" target="_blank" rel="noopener noreferrer">打开游戏游玩 ↗</a></div><div class="archive-work-grid" id="archive-work-grid"></div></div></div>
   </dialog>
 
   <dialog class="case-dialog" id="case-dialog" aria-labelledby="case-dialog-label">
@@ -4811,7 +4813,7 @@ window.DY_RESUME = {
   </script>
   <script data-source="portfolio-data.js">
 window.DY_PORTFOLIO = {
-  "seriesCover": "media/work-covers/yiyebianlao-series.webp",
+  "seriesCover": "media/work-covers/yiyebianlao-series-portrait.webp",
   "items": [
     {
       "id": "anime-01",
