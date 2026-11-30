@@ -423,7 +423,9 @@ body.portfolio-view .stories { opacity: 0; visibility: hidden; }
 .archive-scroll { overflow-y: auto; overscroll-behavior: contain; flex: 1; min-height: 0; padding: 28px 30px 40px; scrollbar-color: var(--archive-light) var(--archive-bg); }
 .archive-work-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 35px 23px; align-items: start; }
 .archive-work-grid .work-title { font-size: 16px; }
-.archive-series { margin: 0 0 25px; padding: 18px clamp(16px, 3vw, 28px); border: 1px solid var(--archive-line); border-inline-start: 3px solid var(--archive-accent); border-radius: var(--archive-radius); background: var(--archive-surface); }
+.archive-series { display: grid; grid-template-columns: clamp(80px, 12vw, 144px) minmax(0, 1fr); align-items: center; gap: clamp(12px, 2vw, 23px); margin: 0 0 25px; padding: 15px clamp(13px, 3vw, 24px); border: 1px solid var(--archive-line); border-inline-start: 3px solid var(--archive-accent); border-radius: var(--archive-radius); background: var(--archive-surface); }
+.archive-series[hidden] { display: none; }
+.archive-series-cover { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; }
 .archive-series h3 { margin: 0 0 5px; font-size: clamp(19px, 3vw, 29px); }
 .archive-series p { margin: 0; color: var(--archive-muted); font-size: 13px; line-height: 1.65; }
 .archive-work-grid:has(> .is-series-episode) { max-width: 760px; margin-inline: auto; }
@@ -1864,7 +1866,6 @@ body[data-site-chapter=gallery] .footer .clock{visibility:hidden}
 .folder-category:nth-child(3){--card-accent:#476b78;}
 .folder-category:nth-child(4){--card-accent:#8d5942;}
 .folder-category[data-folder-category="vertical-drama"]{--card-accent:#6e536f;}
-.folder-category[data-folder-category="vertical-drama"] .folder-card-picture img { object-position: 50% 32%; }
 .folder-tabs i{font-family:var(--font-body);font-weight:800;font-size:clamp(8px,.72vw,10px);letter-spacing:.015em;line-height:1.15;white-space:nowrap;}
 .folder-card-picture{width:100%;border-radius:2px;}
 .folder-card-caption{position:relative;padding:0 12px 14px;gap:0;}
@@ -3697,7 +3698,7 @@ body.is-touch-layout .player-action-row :is(button,.player-original) { padding-i
       </section>  </dialog>
 
   <dialog class="archive-dialog" id="archive-dialog" aria-labelledby="archive-title" aria-describedby="archive-description">
-    <div class="dialog-shell"><header class="dialog-header"><div><h2 id="archive-title">作品分类</h2><p id="archive-description">点击作品，有声大窗观看。</p></div><button class="dialog-close" id="archive-close" type="button" aria-label="关闭作品分类">×</button></header><nav class="category-tabs" id="category-tabs" aria-label="切换作品分类"></nav><div class="archive-scroll" id="archive-scroll"><section class="archive-series" id="archive-series" aria-labelledby="archive-series-title" hidden><h3 id="archive-series-title">《一夜变老》</h3><p>选集观看 · 第 01、17、33、49、65、80 集</p></section><div class="game-card" id="game-card" hidden><div><h3>可玩作品 · 已上线小程序</h3><p>把多条故事短片整合成可操作的选关体验，用户可在小程序内自行选择故事和关卡。</p></div><a class="game-link" id="game-link" href="https://spwinner.cdn.xiaojing.work/video_game/frame.html" target="_blank" rel="noopener noreferrer">打开游戏游玩 ↗</a></div><div class="archive-work-grid" id="archive-work-grid"></div></div></div>
+    <div class="dialog-shell"><header class="dialog-header"><div><h2 id="archive-title">作品分类</h2><p id="archive-description">点击作品，有声大窗观看。</p></div><button class="dialog-close" id="archive-close" type="button" aria-label="关闭作品分类">×</button></header><nav class="category-tabs" id="category-tabs" aria-label="切换作品分类"></nav><div class="archive-scroll" id="archive-scroll"><section class="archive-series" id="archive-series" aria-labelledby="archive-series-title" hidden><img class="archive-series-cover" width="960" height="720" alt="" decoding="async"><div><h3 id="archive-series-title">《一夜变老》</h3><p>选集观看 · 第 01、17、33、49、65、80 集</p></div></section><div class="game-card" id="game-card" hidden><div><h3>可玩作品 · 已上线小程序</h3><p>把多条故事短片整合成可操作的选关体验，用户可在小程序内自行选择故事和关卡。</p></div><a class="game-link" id="game-link" href="https://spwinner.cdn.xiaojing.work/video_game/frame.html" target="_blank" rel="noopener noreferrer">打开游戏游玩 ↗</a></div><div class="archive-work-grid" id="archive-work-grid"></div></div></div>
   </dialog>
 
   <dialog class="case-dialog" id="case-dialog" aria-labelledby="case-dialog-label">
@@ -4810,6 +4811,7 @@ window.DY_RESUME = {
   </script>
   <script data-source="portfolio-data.js">
 window.DY_PORTFOLIO = {
+  "seriesCover": "media/work-covers/yiyebianlao-series.webp",
   "items": [
     {
       "id": "anime-01",
@@ -5486,7 +5488,12 @@ window.DY_CASES = [
     document.getElementById('archive-description').textContent=`${selectedItems.length} ${countUnit} · 点击查看作品看板`;
     document.querySelectorAll('[data-category-tab]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.categoryTab===id)));
     document.getElementById('game-card').hidden=id!=='interactive';
-    document.getElementById('archive-series').hidden=id!=='vertical-drama';
+    const series=document.getElementById('archive-series');
+    series.hidden=id!=='vertical-drama';
+    if(!series.hidden){
+      const cover=series.querySelector('.archive-series-cover');
+      if(!cover.hasAttribute('src'))cover.src=data.seriesCover;
+    }
     selectedItems.forEach(item=>grid.append(makeWork(item)));
     document.getElementById('archive-scroll').scrollTop=0;
   }
@@ -6052,18 +6059,18 @@ window.DY_CASES = [
     {id:'realistic',title:'仿真人',english:'HUMAN',note:'PORTRAIT / BRAND FILM',subtitle:'人物表现与品牌影像',cover:'realistic-01'},
     {id:'interactive',title:'游戏选关',english:'PLAY',note:'STORY / INTERACTION',subtitle:'选择你的故事 · 可直接游玩',cover:'interactive-05'},
     {id:'live',title:'实拍合成',english:'HYBRID',note:'LIVE ACTION / VFX',subtitle:'让现实与想象同框',cover:'live-01'},
-    {id:'vertical-drama',title:'竖屏短剧',english:'DRAMA',note:'VERTICAL SERIES',subtitle:'《一夜变老》 · 精选分集',cover:'yiyebianlao-ep80'}
+    {id:'vertical-drama',title:'竖屏短剧',english:'DRAMA',note:'VERTICAL SERIES',subtitle:'《一夜变老》 · 精选分集',coverImage:data.seriesCover}
   ];
   let lastStory='',currentProgress=0,closing=false,closeTimer=0,openingFrame=0,restoredFocus=null,folderOrigin=null;
   categories.forEach((entry,index)=>{
-    const item=data.items.find(work=>work.id===entry.cover);
+    const cover=entry.coverImage||data.items.find(work=>work.id===entry.cover).poster;
     const count=data.items.filter(work=>work.category===entry.id).length;
     const unit=entry.id==='vertical-drama'?'集成片':'部作品';
     const button=document.createElement('button');
     button.type='button';button.className='folder-category';button.dataset.folderCategory=entry.id;
     button.style.setProperty('--card-order',index);button.style.setProperty('--card-angle',`${[-5,-2,0,2,5][index]}deg`);
     button.setAttribute('aria-label',`${entry.title}，${count} ${unit}${entry.id==='interactive'?'及可玩游戏':''}`);
-    const img=document.createElement('img');img.dataset.cover=item.poster;img.alt='';img.decoding='async';img.width=720;img.height=720;
+    const img=document.createElement('img');img.dataset.cover=cover;img.alt='';img.decoding='async';img.width=720;img.height=720;
     const picture=document.createElement('span');picture.className='folder-card-picture';picture.append(img);
     const caption=document.createElement('span');caption.className='folder-card-caption';
     const title=document.createElement('strong');title.textContent=entry.title;
