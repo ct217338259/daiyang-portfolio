@@ -1,0 +1,48 @@
+
+/* finesse · register=brand · palette=inherited · type=preserved · layout=existing-chapters · engine=scene-triggered-timed-split-grapheme-transform · material=existing-copy */
+.dy-scroll-float{overflow:clip;overflow-clip-margin:.18em}
+.dy-scroll-float .dy-scroll-char{display:inline-block;font:inherit;color:inherit;letter-spacing:inherit;margin:0;padding:0;transform-origin:50% 0%;white-space:pre}
+.dy-scroll-float .dy-scroll-word{display:inline-block;font:inherit;color:inherit;letter-spacing:inherit;margin:0;padding:0;white-space:nowrap}
+
+
+/* The scene starts a shared animation clock. Each glyph derives its delay from
+   its run’s start and normalized position. Animation timing stays in the browser. */
+[data-text-motion] { --text-float: none; --text-smooth: none; --text-idle-opacity: 0; }
+[data-text-motion="running"] { --text-float: dy-text-float; --text-smooth: dy-text-rise; }
+[data-text-motion="settled"] { --text-idle-opacity: 1; }
+.dy-scroll-char {
+  opacity: var(--text-idle-opacity, 0);
+  animation-name: var(--text-float, none);
+  animation-duration: calc(var(--char-duration) * var(--text-motion-duration));
+  animation-delay: calc((var(--run-offset) + var(--run-duration) * var(--char-delay)) * var(--text-motion-duration));
+  animation-fill-mode: both;
+}
+.dy-scroll-smooth .dy-scroll-char {
+  animation-name: var(--text-smooth, none);
+  animation-timing-function: cubic-bezier(.333333,1,.666667,1);
+}
+@keyframes dy-text-rise {
+  from { opacity: 0; transform: translateY(28%); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes dy-text-float {
+  0% {
+    opacity: 0; transform: translateY(120%) scale(.7,2.3);
+    animation-timing-function: cubic-bezier(.333333,0,.666667,-1.016667);
+  }
+  50% {
+    opacity: .5; transform: translateY(60%) scale(.85,1.65);
+    animation-timing-function: cubic-bezier(.333333,2.016667,.666667,1);
+  }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Explicit terminal state: every heading and description is fully readable. */
+@media(prefers-reduced-motion:reduce){
+  .dy-scroll-char{opacity:1!important;transform:none!important;animation:none!important}
+  .dy-scroll-row{opacity:1!important}
+}
+@media print{
+  .dy-scroll-char{opacity:1!important;transform:none!important}
+  .dy-scroll-row{opacity:1!important}
+}

@@ -15,6 +15,10 @@ const sceneVideos = new Set([
   'media/scene-art/contact-mobile.mp4',
 ]);
 let index = fs.readFileSync('index.html', 'utf8');
+index = index.replace(/<script data-source="([\w-]+\.js)" src="\1"><\/script>/g,
+  (_, file) => `<script data-source="${file}">${fs.readFileSync(path.join(__dirname, file), 'utf8')}</script>`);
+index = index.replace(/<link data-source="([\w-]+\.css)" rel="stylesheet" href="\1">/g,
+  (_, file) => `<style data-source="${file}">${fs.readFileSync(path.join(__dirname, file), 'utf8')}</style>`);
 const intro = index.match(/<video id="intro-video"[^>]+>/)[0];
 const readIntroAttribute = name => intro.match(new RegExp(name + '="([^"]+)"'))[1];
 const manifest = {};

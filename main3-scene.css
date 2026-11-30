@@ -1,0 +1,204 @@
+
+/* finesse · register=brand · palette=user-navy+amber · type=existing-editorial · layout=video-prop-to-clickable-folder · engine=decoded-frame-handoff+reversible-scroll · material=user-main3-film */
+body.main3-story #scroll-track{height:calc(var(--duration,14.6)*100vh)}
+/* Preserve the complete supplied frame on every viewport; never crop or stretch. */
+.main3-story .stage{background:#020719}
+.main3-story .stage>.film{object-fit:contain;object-position:50% 50%}
+/* Preserve the original compositing beneath the video's feathered edges. */
+.main3-story .stage::after {
+  --backplate-aspect: calc(16 / 9);
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(100vw, calc(100dvh * var(--backplate-aspect)));
+  height: min(100dvh, calc(100vw / var(--backplate-aspect)));
+  transform: translate(calc(-50% + var(--folder-video-x, 0px)), -50%);
+  z-index: 0;
+  pointer-events: none;
+  background: #020719;
+}
+.main3-story:is([data-mode="main"], [data-mode="outro"]) .stage::after {
+  --backplate-aspect: calc(1920 / 1104);
+}
+@media (min-width:701px) {
+  .main3-story[data-mode=main][data-folder-video-right] .stage {
+    --folder-video-x: min(7vw, 112px);
+  }
+  .main3-story .stage>#main-video {
+    translate: var(--folder-video-x, 0px);
+  }
+}
+.main3-story .folder-scene .folder-mover{transition:none}
+.main3-story[data-main3-handoff=true]>.footer{opacity:0;pointer-events:none;transition:opacity .12s}
+.main3-story #portfolio {
+  --archive-cream: #f6e9d4;
+  --archive-orange: #ff771b;
+}
+.main3-story #portfolio .folder-scene-art {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: var(--folder-copy-opacity,0);
+}
+.main3-story #portfolio .folder-scene-mark {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  clip-path: inset(calc(var(--header-h) + env(safe-area-inset-top, 0px)) 0 0);
+}
+.main3-story #portfolio:not([data-folder-mark-ready]) .folder-scene-mark { visibility: hidden; }
+.main3-story #portfolio .folder-scene-number { fill: var(--archive-cream); }
+.main3-story #portfolio .folder-scene-slash { fill: #ff7416; }
+.main3-story #portfolio .folder-scene-art::after {
+  content: "";
+  position: absolute;
+  top: 76%;
+  left: -12%;
+  width: 124%;
+  height: 45%;
+  border-radius: 50% 50% 0 0;
+  border-top: 1px solid #74c7ff;
+  box-shadow: 0 -4px 26px #2589f6a0, inset 0 5px 24px #268ffa66;
+  mask-image: linear-gradient(90deg,#000 4%,#000 42%,transparent 50%,transparent 82%,#000 93%);
+}
+.main3-story #portfolio .folder-scene-heading {
+  opacity: var(--folder-copy-opacity,0);
+  pointer-events: auto;
+  transition: none;
+  z-index: 2;
+  top: calc(var(--header-h) + 2.5dvh);
+  width: min(48vw,760px);
+  max-width: none;
+  color: var(--archive-cream);
+}
+.main3-story #portfolio .folder-scene-heading h2 {
+  margin: 0;
+  color: inherit;
+  font: 400 clamp(34px,min(6.35vw,10.4dvh),110px)/.96 var(--font-display);
+  letter-spacing: -.035em;
+  overflow-wrap: normal;
+}
+.main3-story #portfolio .folder-scene-heading h2 > span {
+  display: block;
+  white-space: nowrap;
+}
+.main3-story #portfolio .folder-scene-heading h2 > span:last-child { color: var(--archive-orange); }
+.main3-story #portfolio .folder-scene-heading > p:not(.chapter-kicker) {
+  margin: 1.5dvh 0 0;
+  font-size: clamp(11px,min(1.4vw,2.45dvh),22px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0;
+}
+.main3-story #portfolio .folder-editorial {
+  width: min(100%, 35vw);
+  margin-top: 1.4dvh;
+  padding-top: 1.05dvh;
+  border-top: 1px solid #f6e9d450;
+  color: var(--archive-orange);
+}
+.main3-story #portfolio .folder-editorial span,
+.main3-story #portfolio .folder-editorial button { color: inherit; }
+@media(min-width:1000px) and (min-height:650px) {
+  .main3-story #portfolio .folder-scene-heading h2 > span {
+    transform: scaleX(1.22);
+    transform-origin: left center;
+  }
+  .main3-story #portfolio .folder-editorial span {
+    font-size: clamp(13px,1.2vw,20px);
+    font-weight: 800;
+  }
+  .main3-story #portfolio .folder-editorial button {
+    min-height: 36px;
+    font-size: clamp(12px,1vw,16px);
+    font-weight: 700;
+  }
+  .main3-story #portfolio .folder-front {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 6% 7% 5% 14%;
+  }
+  .main3-story #portfolio .folder-front strong { margin: 0; }
+  .main3-story #portfolio .folder-tabs i { font-size: clamp(8px,.82vw,11px); }
+  .main3-story #portfolio .folder-label { font-size: clamp(10px,.8vw,13px); }
+  .main3-story #portfolio .folder-bottom {
+    margin-top: 0;
+    font-size: clamp(12px,1vw,17px);
+    font-weight: 700;
+  }
+  .main3-story #portfolio .folder-arrow {
+    width: clamp(30px,3vw,49px);
+    height: clamp(30px,3vw,49px);
+    font-size: clamp(20px,1.8vw,30px);
+  }
+}
+.main3-story.folder-focus:not(.folder-closing) #portfolio .folder-scene-art,
+.main3-story:is([data-work-stage=shen],[data-work-stage=dryer],[data-work-stage=effects]) #portfolio .folder-scene-art {
+  visibility: hidden;
+}
+@media(min-width:701px) {
+  .main3-story #portfolio .folder-mover { width: clamp(270px,29vw,500px); }
+  .main3-story #portfolio .folder-front {
+    background: linear-gradient(145deg,#f9a13a,#ee8e29);
+    border-color: #ffcb81;
+    border-radius: 12px 16px 19px 19px;
+  }
+  .main3-story #portfolio .folder-front strong { font-size: clamp(33px,3.3vw,55px); }
+}
+.main3-story .gallery-backdrop{background:#020719;backdrop-filter:none;-webkit-backdrop-filter:none}
+.main3-story .gallery-backdrop::after{background:linear-gradient(180deg,rgba(3,9,28,.2),rgba(3,9,28,0) 45%,rgba(3,9,28,.3))}
+.main3-story[data-site-chapter=resume] .scrim {
+  --journey-side-light: ellipse 42% 58% at 91% 55%;
+  background:
+    radial-gradient(var(--journey-side-light), rgba(226,128,66,.25), rgba(176,79,42,.12) 48%, transparent 100%),
+    linear-gradient(90deg, rgba(3,9,28,.64), rgba(3,9,28,.1) 47%, rgba(3,9,28,.27));
+}
+@media (max-width:700px) {
+  .main3-story[data-site-chapter=resume] .scrim {
+    --journey-side-light: ellipse 65% 25% at 84% 79%;
+  }
+}
+@media(max-width:700px){
+  .main3-story #portfolio .folder-scene-heading{width:calc(100% - var(--gutter)*2);top:calc(var(--header-h) + 22px)}
+  .main3-story #portfolio .folder-scene-heading h2{font-size:clamp(30px,8.4vw,54px)}
+  .main3-story #portfolio .folder-editorial{width:min(100%,250px)}
+}
+@media(max-height:500px) and (min-width:701px){
+  .main3-story #portfolio .folder-scene-heading{top:calc(var(--header-h) + 10px);width:40%}
+  .main3-story #portfolio .folder-scene-heading h2{font-size:27px}
+  .main3-story #portfolio .folder-editorial{display:none}
+}
+
+/* The foreground and its opaque navy backing fade together over the folder shot. */
+.main3-story #portfolio{transition:none}
+.main3-story .design-gallery.is-active{opacity:var(--gallery-reveal,1)}
+
+.main3-story .gallery-inner{opacity:var(--gallery-content-reveal,1)}
+
+/* Timed text handoff around the two independently played chapter bridges. */
+body[data-auto-bridge=intro-resume] #intro-story,
+body[data-auto-bridge=resume-folder] #resume-story{
+  opacity:var(--bridge-outgoing-opacity,1)!important;
+  transform:translate3d(0,var(--bridge-outgoing-y,0px),0);transition:none!important;
+}
+body[data-auto-bridge=intro-resume]:not([data-bridge-phase=arriving]) #resume-story{
+  opacity:0!important;visibility:hidden!important;
+}
+body[data-auto-bridge=resume-folder]:not([data-bridge-phase=arriving]) :is(.folder-scene-heading,.folder-scene-art){
+  opacity:0!important;
+}
+body[data-auto-bridge=intro-resume][data-bridge-phase=arriving] #resume-story,
+body[data-auto-bridge=resume-folder][data-bridge-phase=arriving] .folder-scene-heading{
+  opacity:var(--bridge-incoming-opacity,0)!important;
+  transform:translate3d(0,var(--bridge-incoming-y,12px),0);transition:none!important;
+}
+body[data-auto-bridge=resume-folder][data-bridge-phase=arriving] .folder-scene-art{
+  opacity:var(--bridge-incoming-opacity,0)!important;
+}
+@media(prefers-reduced-motion:reduce){
+  body[data-auto-bridge] #intro-story,body[data-auto-bridge] #resume-story,
+  body[data-auto-bridge] .folder-scene-heading{transform:none!important}
+}
