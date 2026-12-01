@@ -69,9 +69,15 @@
 
 /* The tilted cover wall sits behind the horizon and the year card. */
 #resume-story[data-years-visible="true"] {
+  --journey-horizon: polygon(0 0, 100% 0, 100% 100%, 98.361% 99.779%, 96.778% 99.486%, 95.250% 99.122%, 93.778% 98.686%, 92.361% 98.179%, 91.000% 97.600%, 85.358% 95.084%, 79.830% 92.815%, 74.417% 90.794%, 69.120% 89.020%, 63.938% 87.494%, 58.870% 86.215%, 53.918% 85.184%, 49.080% 84.400%, 44.358% 83.864%, 39.750% 83.575%, 35.258% 83.534%, 30.880% 83.740%, 26.617% 84.194%, 22.470% 84.895%, 18.438% 85.844%, 14.520% 87.040%, 10.718% 88.484%, 7.030% 90.175%, 3.458% 92.114%, 0.000% 94.300%);
   background: radial-gradient(ellipse at 43% 51%, #132443 0%, #0b1428 48%, #080f20 78%);
 }
-.journey-horizon { display: none; position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; }
+:root { --journey-horizon-fill: #0b1223; }
+.journey-horizon { display: none; position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+.journey-horizon-base { fill: var(--journey-horizon-fill); }
+#resume-story[data-years-visible="true"] ~ .footer {
+  background: linear-gradient(0deg, var(--site-edge), var(--site-clear)), var(--journey-horizon-fill);
+}
 #resume-story[data-years-visible="true"] .journey-horizon { display: block; }
 #resume-story[data-years-visible="true"] .journey-layout {
   top: 32px;
@@ -93,7 +99,6 @@
 }
 
 .journey-film-wall {
-  --journey-horizon: polygon(0 0, 100% 0, 100% 100%, 98.361% 99.779%, 96.778% 99.486%, 95.250% 99.122%, 93.778% 98.686%, 92.361% 98.179%, 91.000% 97.600%, 85.358% 95.084%, 79.830% 92.815%, 74.417% 90.794%, 69.120% 89.020%, 63.938% 87.494%, 58.870% 86.215%, 53.918% 85.184%, 49.080% 84.400%, 44.358% 83.864%, 39.750% 83.575%, 35.258% 83.534%, 30.880% 83.740%, 26.617% 84.194%, 22.470% 84.895%, 18.438% 85.844%, 14.520% 87.040%, 10.718% 88.484%, 7.030% 90.175%, 3.458% 92.114%, 0.000% 94.300%);
   position: absolute;
   inset: 0;
   z-index: 1;
