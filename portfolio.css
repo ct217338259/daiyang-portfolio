@@ -47,8 +47,9 @@ body.portfolio-view .stories { opacity: 0; visibility: hidden; }
 .work-open { padding: 0; width: 100%; display: block; text-align: left; color: var(--archive-text); background: transparent; transition: transform .22s ease; }
 .work-open.is-pointer-moving,.cta.is-pointer-moving,.game-link.is-pointer-moving { transition: none; }
 .work-media { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 5px; background: var(--archive-surface); isolation: isolate; }
-.work-hover-preview { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:var(--archive-surface); pointer-events:none; opacity:0; }
-.work-hover-preview.is-playing { opacity:1; }
+.work-hover-preview { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:var(--archive-surface); pointer-events:none; visibility:hidden; }
+.work-hover-preview.is-playing { visibility:visible; }
+.work-hover-preview.is-playing ~ img { visibility:hidden; }
 .work-media img { width: 100%; height: 100%; display: block; object-fit: cover; background: var(--archive-surface); }
 .archive-work-grid .work-card.is-portrait .work-media { aspect-ratio: 4 / 5; }
 .archive-work-grid .work-card.is-portrait .work-media img { object-fit: contain; }

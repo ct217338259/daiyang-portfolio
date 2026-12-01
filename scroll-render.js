@@ -263,15 +263,17 @@
         const mediaTime = Number.isFinite(headPresented) ? headPresented : intro.currentTime;
         const frame = Math.min(2 * frameCount - 1, Math.round(mediaTime / HEAD_FRAME));
         if (!direction && frame < 2) {
-          intro.pause();
-          intro.currentTime = HEAD_CENTER;
+          if (!intro.paused) intro.pause();
+          if (Math.abs(intro.currentTime - HEAD_CENTER) >= HEAD_FRAME * .9) {
+            intro.currentTime = HEAD_CENTER;
+          }
           return;
         }
         const reverse = frame >= frameCount;
         const logicalFrame = reverse ? 2 * frameCount - 1 - frame : frame;
         const distance = headDistance(logicalFrame * HEAD_FRAME, headTarget, duration);
         if (motionQuery.matches || Math.abs(distance) < HEAD_FRAME * 1.65) {
-          intro.pause();
+          if (!intro.paused) intro.pause();
           if (motionQuery.matches && Math.abs(distance) >= HEAD_FRAME * 1.65) intro.currentTime = HEAD_CENTER;
           return;
         }
@@ -327,8 +329,10 @@
       }
       function render(now) {
         if (document.body.dataset.overlay) {
-          pointerActive = false; intro.pause(); loops.forEach(film => film.pause());
-          if (window.DYChapterBridges?.active) main.pause();
+          pointerActive = false;
+          if (!intro.paused) intro.pause();
+          loops.forEach(film => { if (!film.paused) film.pause(); });
+          if (window.DYChapterBridges?.active && !main.paused) main.pause();
           lastFrame = now; frameId = requestAnimationFrame(render); return;
         }
         window.DYChapterBridges?.update(now);
