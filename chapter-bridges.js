@@ -12,7 +12,8 @@
   const history=[];
   let phaseAt=0,anchor=0,prepared=false,pending=false,fallback=false,playAt=0;
   let lastIntent=-Infinity,previousSource=0,quietUntil=0,completed=false,lastWrite=-Infinity;
-  let touchY=null,inputKind='';
+  const wheelGestureGap=125;
+  let touchY=null,touchStarted=false,inputKind='',lastWheel=-Infinity,lastWheelDelta=0;
   let galleryMix=null,blockUntil=0,gestureCount=0,playAttempt=0,outgoing=NaN,incoming=NaN;
   const scrollRange=timeline.distance;
   const sourceAtScroll=()=>clamp(scrollY/scrollRange())*(video.duration||14.6);
@@ -44,11 +45,11 @@
     previousSource=state.to;
     release(now,160);
   }
-  function start(name,now=performance.now()){
+  function start(name,now=performance.now(),fromGesture=false){
     if(state.active||body.dataset.overlay)return false;
     const time=sourceAtScroll();
     state.active=true;state.name=name;state.native=false;state.blockedInputs=0;
-    gestureCount=inputKind==='gesture'?1:0;blockUntil=now+1000;outgoing=incoming=NaN;
+    gestureCount=fromGesture?1:0;blockUntil=now+1000;outgoing=incoming=NaN;
     state.from=name==='intro-resume'?0:6;
     // Land on the 2022 education panel, or the docked clickable folder.
     state.to=name==='intro-resume'?3.6:timeline.folderStopTime;
@@ -62,10 +63,10 @@
     }
     return true;
   }
-  function startGalleryFade(towardGallery,now=performance.now()){
+  function startGalleryFade(towardGallery,now=performance.now(),fromGesture=false){
     if(state.active||body.dataset.overlay||video.readyState<1)return false;
     const folder=timeline.folderStopTime,gallery=timeline.galleryTime();
-    gestureCount=inputKind==='gesture'?1:0;blockUntil=now+1000;
+    gestureCount=fromGesture?1:0;blockUntil=now+1000;
     Object.assign(state,{
       active:true,name:towardGallery?'folder-gallery':'gallery-folder',
       from:towardGallery?folder:gallery,to:towardGallery?gallery:folder,native:false,blockedInputs:0
@@ -114,7 +115,9 @@
     if(state.phase==='gallery-priming'){
       follow(state.from);
       const frame=window.DYVideoSync?.snapshot();
-      if(frame?.hasFrame&&!video.seeking&&Math.abs(frame.presentedTime-timeline.folderStopTime)<.009){
+      // At the seek boundary the decoder may present the preceding 60 fps frame.
+      const dockedFrame=frame?.hasFrame&&Math.abs(frame.presentedTime-timeline.folderStopTime)<=1/60+.002;
+      if(dockedFrame&&!video.seeking){
         phase('gallery-fading',now);
       }else if(video.error||now-phaseAt>1000){
         finish(now);
@@ -169,7 +172,7 @@
       if(q===1)finish(now);
     }
   }
-  function intent(event,delta){
+  function intent(event,delta,newGesture){
     if(body.dataset.overlay||!delta||window.DYMobileLayout?.matches)return;
     const now=performance.now();
     if(state.active){
@@ -178,7 +181,7 @@
         const rollback=state.name.includes('gallery')?timeline.timePosition(state.from):anchor;
         scrollTo({top:rollback,behavior:'instant'});
         release(now,160);
-      }else if(++gestureCount>=3||now>=blockUntil){
+      }else if(now>=blockUntil||(newGesture&&++gestureCount>=3)){
         finish(now,'skipped');
       }else{
         event.preventDefault();state.blockedInputs++;
@@ -189,25 +192,41 @@
     lastIntent=now;inputKind='gesture';
     const time=sourceAtScroll();
     const next=time+delta/scrollRange()*(video.duration||14.6);
-    if(delta>0&&time<.08){event.preventDefault();start('intro-resume',now);}
-    else if(delta>0&&time>=3&&time<6.2&&next>=5.98){event.preventDefault();start('resume-folder',now);}
+    if(delta>0&&time<.08){event.preventDefault();start('intro-resume',now,true);}
+    else if(delta>0&&time>=3&&time<6.2&&next>=5.98){event.preventDefault();start('resume-folder',now,true);}
     else if(delta>0&&time<timeline.galleryBoundary&&
       (time>=timeline.folderStopTime-.035||time>=9.25&&next>=timeline.galleryBoundary)){
-      if(startGalleryFade(true,now))event.preventDefault();
+      if(startGalleryFade(true,now,true))event.preventDefault();
     }else if(delta<0&&time>=timeline.galleryBoundary&&time<=timeline.galleryTime(.5)){
-      if(startGalleryFade(false,now))event.preventDefault();
+      if(startGalleryFade(false,now,true))event.preventDefault();
     }else if(delta<0&&time>timeline.galleryTime(.5)&&time<timeline.segments.at(-1).from&&next<timeline.galleryBoundary){
       event.preventDefault();follow(timeline.galleryTime());
     }
   }
-  window.addEventListener('wheel',e=>intent(e,e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1)),{capture:true,passive:false});
-  window.addEventListener('touchstart',e=>{touchY=e.touches[0]?.clientY??null;},{passive:true});
-  window.addEventListener('touchmove',e=>{if(touchY===null)return;const next=e.touches[0]?.clientY??touchY;intent(e,touchY-next);touchY=next;},{capture:true,passive:false});
-  window.addEventListener('touchend',()=>{touchY=null;},{passive:true});
+  window.addEventListener('wheel',e=>{
+    const mode=e.deltaMode,dy=e.deltaY;
+    if(e.ctrlKey||!dy||Math.abs(e.deltaX)>Math.abs(dy))return;
+    // A trackpad swipe emits a burst of pixel-mode events, including momentum.
+    const gap=e.timeStamp-lastWheel;
+    // Repeated large, equal steps can also be individual mouse-wheel notches.
+    const wheelStep=gap>=45&&Math.abs(dy)>=100&&dy===lastWheelDelta;
+    const newGesture=mode!==0||gap>=wheelGestureGap||wheelStep;
+    lastWheel=e.timeStamp;
+    lastWheelDelta=dy;
+    intent(e,dy*(mode===1?16:mode===2?innerHeight:1),newGesture);
+  },{capture:true,passive:false});
+  window.addEventListener('touchstart',e=>{touchY=e.touches[0]?.clientY??null;touchStarted=false;},{passive:true});
+  window.addEventListener('touchmove',e=>{
+    if(touchY===null)return;
+    const y=e.touches[0]?.clientY??touchY,delta=touchY-y;
+    if(delta){intent(e,delta,!touchStarted);touchStarted=true;}
+    touchY=y;
+  },{capture:true,passive:false});
+  for(const type of ['touchend','touchcancel'])window.addEventListener(type,()=>{touchY=null;},{passive:true});
   window.addEventListener('keydown',e=>{
     if(e.target.closest('input,textarea,select,button,a,[contenteditable=true]'))return;
     const delta={ArrowDown:80,PageDown:innerHeight*.85,' ':innerHeight*.85,ArrowUp:-80,PageUp:-innerHeight*.85}[e.key];
-    if(delta)intent(e,delta);
+    if(delta)intent(e,delta,!e.repeat);
   },{capture:true});
   window.addEventListener('pointerdown',e=>{if(e.clientX>innerWidth-22){lastIntent=performance.now();inputKind='scrollbar';}},{passive:true});
   window.addEventListener('click',e=>{
