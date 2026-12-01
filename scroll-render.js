@@ -53,6 +53,8 @@
       const HEAD_CENTER = 2 / 30;
       const HEAD_FRAME = 1 / 30;
       const HEAD_SETTLE_MS = 24;
+      const connection = navigator.connection;
+      const prefetchHeadTurn = !connection?.saveData && !connection?.effectiveType?.endsWith('2g');
 
       let warmHeadFrames = () => true;
       function loadHeadMotion() {
@@ -112,6 +114,14 @@
       let headPlayPending = false;
       intro.addEventListener('loadstart', () => { headPresented = NaN; });
       intro.addEventListener('seeked', () => { headPresented = intro.currentTime; });
+      if (prefetchHeadTurn) intro.addEventListener('loadeddata', () => {
+        // Wait until the neutral frame is available before warming either direction.
+        setTimeout(() => {
+          if (document.hidden || document.body.dataset.overlay || scrollY !== 0 || requestedMode !== 'intro' || motionQuery.matches) return;
+          warmHeadFrames(0, 15, true);
+          warmHeadFrames(Number(intro.dataset.motionFrames) / 2, 15, true);
+        }, 180);
+      }, { once: true });
       if (typeof intro.requestVideoFrameCallback === 'function') {
         const recordHeadFrame = (_now, metadata) => {
           if (!intro.seeking) headPresented = metadata.mediaTime;
@@ -275,6 +285,7 @@
         if (motionQuery.matches || Math.abs(distance) < HEAD_FRAME * 1.65) {
           if (!intro.paused) intro.pause();
           if (motionQuery.matches && Math.abs(distance) >= HEAD_FRAME * 1.65) intro.currentTime = HEAD_CENTER;
+          if (prefetchHeadTurn && direction && !motionQuery.matches) warmOppositeHeadTurn(logicalFrame, frameCount, reverse);
           return;
         }
 
@@ -298,12 +309,32 @@
         }
 
         warmHeadFrames(frame, 52);
-        const rate = Math.min(3.05, Math.max(.85, Math.abs(distance) * 2.4));
+        if (prefetchHeadTurn && direction && now - headCandidateSince >= HEAD_SETTLE_MS) {
+          const targetFrame = Math.min(frameCount - 1, Math.round(headTarget / HEAD_FRAME));
+          warmOppositeHeadTurn(targetFrame, frameCount, reverse);
+        }
+        // Faster turns should not consume the available frames before the next part arrives.
+        const buffered = intro.buffered;
+        let bufferedEnd = mediaTime;
+        for (let i = 0; i < buffered.length; i++) {
+          if (buffered.start(i) <= mediaTime && mediaTime < buffered.end(i)) {
+            bufferedEnd = buffered.end(i);
+            break;
+          }
+        }
+        const rateLimit = bufferedEnd >= (sectionEnd - 1) * HEAD_FRAME
+          ? 3.05 : Math.max(.85, (bufferedEnd - mediaTime) / .48);
+        const rate = Math.min(3.05, rateLimit, Math.max(.85, Math.abs(distance) * 2.4));
         if (Math.abs(intro.playbackRate - rate) > .12) intro.playbackRate = rate;
         if (intro.paused && !headPlayPending) {
           headPlayPending = true;
           intro.play().catch(() => {}).finally(() => { headPlayPending = false; });
         }
+      }
+
+      function warmOppositeHeadTurn(frame, frameCount, reverse) {
+        const opposite = reverse ? frame : frame < 2 ? frameCount : 2 * frameCount - 1 - frame;
+        warmHeadFrames(opposite, 24, true);
       }
 
       function seekMain(now, targetTime) {

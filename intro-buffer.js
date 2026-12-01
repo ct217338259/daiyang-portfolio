@@ -15,10 +15,11 @@
     const offsets = motionOffsets.split(',').map(Number);
     const states = new Uint8Array(offsets.length - 1);
     const queue = new Set();
+    const prefetch = new Set();
     const appends = [];
     const source = new MediaSource();
     const sourceURL = URL.createObjectURL(source);
-    let buffer, writing, downloading = 0, remaining = states.length;
+    let buffer, writing, downloading = 0, backgroundRequests = 0, remaining = states.length;
     let failed = false;
 
     function fallback() {
@@ -28,10 +29,11 @@
       URL.revokeObjectURL(sourceURL);
     }
 
-    async function fetchBytes(start, end, part) {
+    async function fetchBytes(start, end, part, priority = 'auto') {
       for (let attempt = 0; attempt < 2; attempt++) {
         try {
-          const response = motionParts ? await fetch(motionParts + part + '.bin') : await fetch(src, {
+          const response = motionParts ? await fetch(motionParts + part + '.bin', { priority }) : await fetch(src, {
+            priority,
             headers: { Range: 'bytes=' + start + '-' + end }
           });
           const range = 'bytes ' + start + '-' + end + '/' + total;
@@ -55,30 +57,56 @@
 
     function download() {
       if (failed) return;
-      while (downloading < 5 && queue.size) {
-        const index = queue.values().next().value;
+      let firstDemand = true;
+      while (downloading < 5 && (queue.size ||
+          (prefetch.size && backgroundRequests < 2 && downloading === backgroundRequests))) {
+        const background = !queue.size;
+        const index = (background ? prefetch : queue).values().next().value;
         queue.delete(index);
+        prefetch.delete(index);
         states[index] = 1;
         downloading++;
-        fetchBytes(offsets[index], offsets[index + 1] - 1, index + 2).then(bytes => {
+        if (background) backgroundRequests++;
+        const priority = background ? 'low' : firstDemand ? 'high' : 'auto';
+        if (!background) firstDemand = false;
+        fetchBytes(offsets[index], offsets[index + 1] - 1, index + 2, priority).then(bytes => {
           appends.push({ index, bytes });
           appendNext();
-        }, fallback).finally(() => {
+        }, () => {
+          // A speculative failure must not abandon the currently playing stream.
+          if (background) states[index] = 3;
+          else fallback();
+        }).finally(() => {
           downloading--;
+          if (background) backgroundRequests--;
           download();
         });
       }
     }
 
-    function warm(frame, ahead = 0) {
-      if (failed) return true;
-      const first = Math.floor(Math.max(0, frame) / partFrames);
-      const last = Math.min(states.length - 1, Math.floor((frame + ahead) / partFrames));
+    function enqueueFrames(firstFrame, lastFrame, pending, background) {
+      const first = Math.floor(Math.max(0, firstFrame) / partFrames);
+      const last = Math.min(states.length - 1, Math.floor(lastFrame / partFrames));
       for (let index = first; index <= last; index++) {
-        if (states[index] === 0) queue.add(index);
+        if ((states[index] === 0 || (!background && states[index] === 3)) &&
+            (!background || !queue.has(index))) pending.add(index);
+      }
+    }
+
+    function warm(frame, ahead = 0, background = false) {
+      if (failed) return true;
+      const half = frameCount / 2;
+      const sectionStart = frame < half ? 0 : half;
+      const sectionEnd = sectionStart + half;
+      // Refresh queued work and follow the playback loop across the section boundary.
+      const pending = background ? prefetch : queue;
+      pending.clear();
+      enqueueFrames(frame, Math.min(frame + ahead, sectionEnd - 1), pending, background);
+      if (frame + ahead >= sectionEnd) {
+        enqueueFrames(sectionStart, sectionStart + frame + ahead - sectionEnd, pending, background);
       }
       download();
-      return states[first] === 2;
+      return states[Math.floor(Math.max(0, frame) / partFrames)] === 2;
     }
 
     source.addEventListener('sourceopen', async () => {
