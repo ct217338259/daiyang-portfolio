@@ -441,7 +441,7 @@
       }
       document.querySelectorAll('[data-progress]').forEach(button => {
         button.addEventListener('click', () => {
-          if (button.dataset.siteChapter === 'resume' && window.DYChapterBridges?.goResume()) return;
+          if (window.DYChapterBridges?.goTo(button)) return;
           const p = Number(button.dataset.progress);
           window.scrollTo({ top: timeline.trackOffset() + window.DYGalleryTimeline.position(p), behavior: touchLayout.matches || motionQuery.matches ? 'instant' : 'smooth' });
         });
