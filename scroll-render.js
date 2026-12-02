@@ -359,6 +359,7 @@
         }
       }
       function render(now) {
+        if (touchLayout.portrait) return;
         if (document.body.dataset.overlay) {
           pointerActive = false;
           if (!intro.paused) intro.pause();
@@ -479,6 +480,16 @@
         if (!motionQuery.matches) loadHeadMotion();
       }
       motionQuery.addEventListener('change', refreshMotion);
+      window.addEventListener('dy-mobile-flow-change', () => {
+        cancelAnimationFrame(frameId);
+        if (touchLayout.portrait) {
+          Object.values(films).forEach(film => film.pause());
+          touchLayout.updateContact(false);
+        } else if (!document.hidden) {
+          lastFrame = 0;
+          frameId = requestAnimationFrame(render);
+        }
+      });
       document.addEventListener('visibilitychange', () => {
         if (document.hidden) {
           cancelAnimationFrame(frameId);
@@ -489,7 +500,7 @@
           lastFrame = 0;
           lastSeek = -Infinity;
           retryLoop();
-          frameId = requestAnimationFrame(render);
+          if (!touchLayout.portrait) frameId = requestAnimationFrame(render);
         }
       });
       window.addEventListener('pageshow', () => { lastSeek = -Infinity; retryLoop(); });
@@ -499,13 +510,13 @@
         {folder:.50,skills:.375,contact:1}[requestedView];
       if (Number.isFinite(requestedProgress)) {
         history.scrollRestoration = 'manual';
-        const showRequestedView = () => scrollTo({
-          top: window.DYGalleryTimeline.position(requestedProgress), behavior: 'instant'
-        });
+        const showRequestedView = () => {
+          if (!touchLayout.portrait) scrollTo({top:timeline.position(requestedProgress),behavior:'instant'});
+        };
         window.addEventListener('load', showRequestedView, { once:true });
         window.addEventListener('pageshow', () => requestAnimationFrame(showRequestedView), { once:true });
       }
       window.addEventListener('resize', () => { lastWrittenTime = NaN; settledIntro = false; });
       retryLoop();
-      frameId = requestAnimationFrame(render);
+      if (!touchLayout.portrait) frameId = requestAnimationFrame(render);
     })();

@@ -158,12 +158,13 @@
   }
   function unlockPage() {
     if(document.getElementById('film-board')?.open||document.getElementById('design-detail')?.open||document.getElementById('design-zoom')?.open||folderDialog.open||archive.open||playerDialog.open||aboutDialog.open||caseDialog?.open||savedScroll===null)return;
-    const top=savedMobileView&&savedMobileView.landscape!==mobileLayout.orientation.matches
+    const top=!window.DYMobilePage&&savedMobileView&&savedMobileView.landscape!==mobileLayout.orientation.matches
       ? mobileLayout.positionForTime(savedMobileView.time) : savedScroll;
     savedScroll=null;savedMobileView=null;
     delete document.body.dataset.overlay;
     document.body.style.position='';document.body.style.top='';document.body.style.width='';
     window.scrollTo({top,behavior:'instant'});
+    window.DYMobilePage?.sync();
   }
   function selectCategory(id) {
     const selected=categories.find(entry=>entry.id===id);
@@ -375,9 +376,9 @@
   categories.forEach(entry=>{
     const tab=document.createElement('button');tab.type='button';tab.dataset.categoryTab=entry.id;tab.textContent=entry.name;tab.setAttribute('aria-pressed','false');tab.addEventListener('click',()=>selectCategory(entry.id));tabs.append(tab);
   });
-  window.DYPortfolio = Object.freeze({openArchive, openPlayer, canPlay, lockPage, unlockPage, bindHoverPreview, stopHoverPreview});
+  window.DYPortfolio = Object.freeze({categories, openArchive, openPlayer, canPlay, lockPage, unlockPage, bindHoverPreview, stopHoverPreview});
   if(new URLSearchParams(location.search).get('view')==='yiyebianlao'){
-    requestAnimationFrame(()=>openArchive('vertical-drama'));
+    requestAnimationFrame(()=>{if(!mobileLayout.portrait)openArchive('vertical-drama');});
   }
   document.getElementById('archive-total').textContent=`${items.length} 部影像 · ${categories.length} 个分类 · 1 个可玩作品`;
   document.querySelectorAll('[data-open-about]').forEach(button=>button.addEventListener('click',()=>{

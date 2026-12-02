@@ -1990,6 +1990,7 @@ body.is-touch-layout .player-action-row :is(button,.player-original) { padding-i
 }
 
 </style>
+  <link data-source="mobile-page.css" rel="stylesheet" href="mobile-page.css">
 </head>
 <body class="scroll-folder site-editorial intro2-hero main3-story" data-story-phase="intro" data-mode="intro">
   <button class="skip-link" data-progress="0.50" type="button">跳到作品</button>
@@ -2243,6 +2244,40 @@ body.is-touch-layout .player-action-row :is(button,.player-original) { padding-i
   <div class="media-notice" id="media-notice" role="status" hidden><span id="notice-text"></span><button id="media-retry">重试</button></div>
   <noscript><div class="nojs">请开启 JavaScript 体验滚动影像。<a href="media/resume.pdf">也可直接查看个人简历 ↗</a></div></noscript>
 
+  <div id="mobile-page" hidden>
+    <nav class="mobile-navigation" aria-label="章节导航">
+      <div class="mobile-width">
+        <a href="#mobile-intro">介绍</a><a href="#mobile-resume">履历</a><a href="#mobile-folder">影像</a><a href="#mobile-gallery">设计</a><a href="#mobile-contact">联系</a>
+      </div>
+    </nav>
+    <main class="mobile-width">
+      <section class="mobile-intro" id="mobile-intro" aria-labelledby="mobile-name">
+        <h1 id="mobile-name">代阳 <span lang="en">DAI YANG</span></h1>
+        <p>AIGC 视频、视觉设计与后期制作</p>
+        <figure class="mobile-hero-art"></figure>
+        <div class="mobile-actions">
+          <a href="#mobile-folder">看作品 <span aria-hidden="true">↓</span></a>
+          <a href="media/resume.pdf" target="_blank" rel="noopener">查看简历 <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+      <section class="mobile-section" id="mobile-resume" aria-labelledby="mobile-resume-title">
+        <h2 id="mobile-resume-title">成长经历</h2>
+      </section>
+      <section class="mobile-section" id="mobile-folder" aria-labelledby="mobile-folder-title">
+        <div class="mobile-section-heading">
+          <h2 id="mobile-folder-title">影像作品</h2>
+          <button type="button" data-mobile-cases>精选案例 <span aria-hidden="true">↗</span></button>
+        </div>
+      </section>
+      <section class="mobile-section" id="mobile-gallery" aria-labelledby="mobile-gallery-title">
+        <h2 id="mobile-gallery-title">设计作品</h2>
+      </section>
+      <section class="mobile-section" id="mobile-contact" aria-labelledby="mobile-contact-title">
+        <h2 id="mobile-contact-title">联系我</h2>
+      </section>
+    </main>
+  </div>
+
   <script data-source="resume-data.js">
 'use strict';
 // Based on the supplied resume, with school, employer, dates and tools corrected by the user on 2026-10-11.
@@ -2364,6 +2399,7 @@ window.DY_RESUME = {
   const landscape = document.getElementById('enter-landscape');
   const hint = document.getElementById('landscape-hint');
   const orientation = matchMedia('(orientation: landscape)');
+  document.body.classList.toggle('is-mobile-flow', matches && !orientation.matches);
   let contactVisible = false;
   let hintTimer;
 
@@ -2408,6 +2444,7 @@ window.DY_RESUME = {
   orientation.addEventListener('change', () => {
     clearHint();
     if (!matches || document.body.dataset.overlay) return;
+    if (window.DYMobilePage) { window.DYMobilePage.sync(); return; }
     const time = window.DYGalleryTimeline.state.mediaTime;
     const restore = () => window.scrollTo({top: positionForTime(time), behavior: 'instant'});
     restore();
@@ -2421,7 +2458,10 @@ window.DY_RESUME = {
     }
   });
 
-  window.DYMobileLayout = { matches, updateContact, orientation, positionForTime };
+  window.DYMobileLayout = {
+    matches, updateContact, orientation, positionForTime,
+    get portrait() { return document.body.classList.contains('is-mobile-flow'); }
+  };
 })();
 
 </script>
@@ -3209,5 +3249,6 @@ window.DY_DESIGNS={
 
 </script>
   <script data-source="scroll-float-text.js" src="scroll-float-text.js"></script>
+  <script data-source="mobile-page.js" src="mobile-page.js"></script>
 </body>
 </html>

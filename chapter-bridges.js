@@ -229,14 +229,14 @@
     lastWheel=e.timeStamp;
     lastWheelDelta=dy;
     intent(e,dy*(mode===1?16:mode===2?innerHeight:1),newGesture);
-  },{capture:true,passive:false});
+  },{capture:true,passive:window.DYMobileMedia.matches});
   window.addEventListener('touchstart',e=>{touchY=e.touches[0]?.clientY??null;touchStarted=false;},{passive:true});
   window.addEventListener('touchmove',e=>{
     if(touchY===null)return;
     const y=e.touches[0]?.clientY??touchY,delta=touchY-y;
     if(delta){intent(e,delta,!touchStarted);touchStarted=true;}
     touchY=y;
-  },{capture:true,passive:false});
+  },{capture:true,passive:window.DYMobileMedia.matches});
   for(const type of ['touchend','touchcancel'])window.addEventListener(type,()=>{touchY=null;},{passive:true});
   window.addEventListener('keydown',e=>{
     if(e.target.closest('input,textarea,select,button,a,[contenteditable=true]'))return;

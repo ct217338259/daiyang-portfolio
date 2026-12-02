@@ -91,5 +91,5 @@
   }
   function sceneAt(p){const phase=state.phase;return {progress:p,phase,visible:!state.crossfading&&state.folderOpacity>.45,reveal:state.folderOpacity,story:phase==='intro'?'intro-story':phase==='contact'?'outro-story':null,intro:phase==='intro'?1:0,lift:0};}
   configure(duration);
-  window.DYGalleryTimeline={state,configure,read,distance,trackOffset,position,galleryPosition,galleryTime,galleryBoundary,mediaProgress,sceneProgress,sceneAt,timePosition,consumeCut,segments,folderStopTime,contactStart:.98};
+  window.DYGalleryTimeline={state,configure,measureRange,read,distance,trackOffset,position,galleryPosition,galleryTime,galleryBoundary,mediaProgress,sceneProgress,sceneAt,timePosition,consumeCut,segments,folderStopTime,contactStart:.98};
 })();

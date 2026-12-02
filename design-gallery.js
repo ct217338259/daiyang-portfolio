@@ -53,6 +53,7 @@
   updatePreloadMarker();
   const clampIndex=index=>Math.max(0,Math.min(cards.length-1,index));
   function go(index,instant=false){
+    if(window.DYMobileLayout.portrait)return;
     const target=clampIndex(index);
     if(mobile){
       swipeIndex=target;
