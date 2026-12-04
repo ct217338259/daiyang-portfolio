@@ -406,9 +406,6 @@
 .site-editorial .folder-scene-heading .chapter-kicker { margin:0 0 20px; font-size:10px; }
 .site-editorial .folder-scene-heading p:not(.chapter-kicker) { font-size:13px; line-height:1.8; margin-top:20px; }
 .folder-editorial { margin-top:27px; padding-top:16px; border-top:1px solid var(--site-line); }
-.folder-editorial>span { display:block; font-size:10px; letter-spacing:.1em; color:var(--site-amber); }
-.site-editorial .folder-editorial p { margin:9px 0 0; font-size:11px; }
-.folder-editorial button { background:transparent; min-height:44px; padding:6px 0; color:var(--site-amber); font-size:10px; pointer-events:auto; }
 .site-editorial .selected-work-rail { top:calc(var(--header-h) + 30px); right:var(--gutter); width:33%; }
 .site-editorial .selected-work-label { font-size:9px; margin:0 0 18px; letter-spacing:.1em; }
 .site-editorial .selected-work { grid-template-columns:36% minmax(0,1fr); background:transparent; border:0; border-bottom:1px solid var(--site-line); box-shadow:none; padding-bottom:15px; margin-bottom:15px; }
@@ -1559,7 +1556,6 @@ body[data-story-phase=contact] .header .contact-nav {border-radius:999px}
 @media(max-width:1100px){
  .main3-story #portfolio .folder-scene-heading h2{font-size:clamp(25px,3.5vw,34px);line-height:1.16;margin:12px 0 16px;letter-spacing:.01em}
  .main3-story #portfolio .folder-scene-heading p:not(.chapter-kicker){margin-top:12px;font-size:11px;line-height:1.85}
- .main3-story #portfolio .folder-editorial{display:none}
 }
 
 /* Keep each resume entry inside the chapter without a nested scroll area. */
@@ -2130,7 +2126,13 @@ body.is-touch-layout .player-action-row :is(button,.player-original) { padding-i
         <path class="folder-scene-slash"/>
       </svg>
     </div>
-    <div class="folder-scene-heading"><h2><span>THE FILM</span> <span>ARCHIVE</span></h2><p>27 部影像作品，按五个方向归档。<br>Open a folder to watch the films.</p><div class="folder-editorial"><span>27 FILMS / 5 DIRECTIONS</span><button type="button" data-gallery-go>继续滚动，进入作品预览 ↓</button></div></div>
+    <div class="folder-scene-heading">
+      <h2><span>THE FILM</span> <span>ARCHIVE</span></h2>
+      <p>27 部影像作品，按五个方向归档。<br>Open a folder to watch the films.</p>
+      <div class="folder-editorial">
+        <button class="folder-guide" id="folder-guide" type="button" aria-haspopup="dialog" aria-controls="folder-dialog">点击文件夹查看视频作品<span class="folder-guide-arrow" aria-hidden="true">↘</span></button>
+      </div>
+    </div>
     <div class="folder-mobile-art" aria-hidden="true">
       <span>03</span>
       <img src="media/scene-art/folder-mobile.webp" alt="" decoding="async">

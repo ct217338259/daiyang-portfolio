@@ -7,6 +7,52 @@
 .folder-scene-heading { position:absolute; top:calc(var(--header-h) + 5dvh); left:var(--gutter); transform:translateY(var(--scene-lift,14px)); transition:transform .18s ease-out; text-shadow:var(--text-shadow); max-width:420px; }
 .folder-scene-heading h2 { margin:0; font-size:clamp(30px,4.3vw,66px); letter-spacing:-.05em; line-height:1.15; overflow-wrap:anywhere; }
 .folder-scene-heading p { font-size:13px; line-height:1.8; margin:20px 0 0; }
+
+.folder-guide {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(10px, 1vw, 18px);
+  min-height: 46px;
+  padding: 6px 9px 6px clamp(12px, 1vw, 18px);
+  border-radius: 6px 9px 7px 5px;
+  background: var(--folder-paper);
+  color: var(--folder-ink);
+  box-shadow: 3px 4px 0 var(--archive-orange);
+  font-size: clamp(13px, 1.25vw, 20px);
+  font-weight: 900;
+  line-height: 1.2;
+  white-space: nowrap;
+  transform: rotate(-2deg);
+}
+
+.folder-guide-arrow {
+  display: grid;
+  width: 31px;
+  height: 31px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--folder-ink);
+  color: var(--folder-paper);
+  font-size: 22px;
+  line-height: 1;
+}
+
+.folder-guide:focus-visible { outline: 2px solid var(--folder-paper); outline-offset: 7px; }
+.folder-guide:active { transform: translate(2px, 2px) rotate(-2deg); }
+
+@media (hover: hover) {
+  .folder-guide:hover { background: var(--archive-cream); box-shadow: 4px 5px 0 var(--archive-orange); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #portfolio[data-folder-mark-ready]:not([inert]) .folder-guide-arrow {
+    animation: folder-guide-nudge .55s ease-in-out 2;
+  }
+  @keyframes folder-guide-nudge {
+    50% { transform: translate(3px, 2px) rotate(8deg); }
+  }
+}
+
 .folder-mover { position:fixed; z-index:4; top:0; left:0; width:clamp(270px,28vw,360px); aspect-ratio:1.35; transform:translate3d(var(--folder-x,13vw),calc(var(--folder-y,45vh) + var(--scene-lift,0px)),0) scale(var(--folder-scale,1)) rotate(var(--folder-rotation,-5deg)); transform-origin:center; }
 .film-folder { display:block; width:100%; height:100%; position:relative; background:transparent; padding:0; text-align:left; pointer-events:auto; isolation:isolate; }
 .folder-scene .folder-mover { transition:transform .18s ease-out; }

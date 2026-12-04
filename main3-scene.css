@@ -95,25 +95,13 @@ body.main3-story #scroll-track{height:calc(var(--duration,14.6)*100vh)}
 .main3-story #portfolio .folder-editorial {
   width: min(100%, 35vw);
   margin-top: 1.4dvh;
-  padding-top: 1.05dvh;
+  padding-top: 1.6dvh;
   border-top: 1px solid #f6e9d450;
-  color: var(--archive-orange);
 }
-.main3-story #portfolio .folder-editorial span,
-.main3-story #portfolio .folder-editorial button { color: inherit; }
 @media(min-width:1000px) and (min-height:650px) {
   .main3-story #portfolio .folder-scene-heading h2 > span {
     transform: scaleX(1.22);
     transform-origin: left center;
-  }
-  .main3-story #portfolio .folder-editorial span {
-    font-size: clamp(13px,1.2vw,20px);
-    font-weight: 800;
-  }
-  .main3-story #portfolio .folder-editorial button {
-    min-height: 36px;
-    font-size: clamp(12px,1vw,16px);
-    font-weight: 700;
   }
   .main3-story #portfolio .folder-front {
     display: flex;

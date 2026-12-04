@@ -209,6 +209,7 @@
     closeTimer=setTimeout(()=>dialog.close(),reduce.matches||window.DYMobileLayout?.matches?0:620);
   }
   trigger.addEventListener('click',()=>dialog.open?closeFolder():openFolder());closeButton.addEventListener('click',closeFolder);
+  document.getElementById('folder-guide').addEventListener('click',openFolder);
   dialog.addEventListener('cancel',event=>{event.preventDefault();closeFolder();});
   dialog.addEventListener('close',()=>{categoryGrid.inert=false;restoreFolder();});
   window.addEventListener('resize',()=>placeFolder(dialog.open&&!closing));
