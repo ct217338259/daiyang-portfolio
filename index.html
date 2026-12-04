@@ -2130,7 +2130,11 @@ body.is-touch-layout .player-action-row :is(button,.player-original) { padding-i
       <h2><span>THE FILM</span> <span>ARCHIVE</span></h2>
       <p>27 部影像作品，按五个方向归档。<br>Open a folder to watch the films.</p>
       <div class="folder-editorial">
-        <button class="folder-guide" id="folder-guide" type="button" aria-haspopup="dialog" aria-controls="folder-dialog">点击文件夹查看视频作品<span class="folder-guide-arrow" aria-hidden="true">↘</span></button>
+        <button class="folder-guide" id="folder-guide" type="button" aria-haspopup="dialog" aria-controls="folder-dialog">
+          <span class="folder-guide-face" aria-hidden="true"></span>
+          <span class="folder-guide-label">点击文件夹查看作品</span>
+          <span class="folder-guide-arrow" aria-hidden="true"></span>
+        </button>
       </div>
     </div>
     <div class="folder-mobile-art" aria-hidden="true">
@@ -2149,7 +2153,7 @@ body.is-touch-layout .player-action-row :is(button,.player-original) { padding-i
     </div>
   </main>
   <dialog class="folder-dialog" id="folder-dialog" aria-labelledby="folder-dialog-title" aria-describedby="folder-dialog-description">
-    <header class="folder-dialog-heading"><div><h2 id="folder-dialog-title">PICK A CATEGORY</h2><p id="folder-dialog-description">选择一个方向，查看作品封面与制作看板。</p></div><div class="folder-dialog-actions"><button class="folder-case-link" type="button" data-case="shen">三个精选案例 ↗</button><button class="folder-close" id="folder-close" type="button" aria-label="收起作品文件夹">收起文件夹 <span aria-hidden="true">×</span></button></div></header>
+    <header class="folder-dialog-heading"><div><h2 id="folder-dialog-title">PICK A CATEGORY</h2><p id="folder-dialog-description">选择一个方向查看作品</p></div><div class="folder-dialog-actions"><button class="folder-case-link" type="button" data-case="shen">三个精选案例 ↗</button><button class="folder-close" id="folder-close" type="button" aria-label="收起作品文件夹">收起文件夹 <span aria-hidden="true">×</span></button></div></header>
     <nav class="folder-categories" id="folder-categories" aria-label="五类作品"></nav>
     <div id="folder-portal"></div>
     <p class="folder-key-hint">点击类别查看作品 · ESC 收起</p>

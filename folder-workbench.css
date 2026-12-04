@@ -9,39 +9,89 @@
 .folder-scene-heading p { font-size:13px; line-height:1.8; margin:20px 0 0; }
 
 .folder-guide {
-  display: inline-flex;
+  --guide-outline: polygon(0 73%, 3.5% 27%, 9% 0, 27% 0, 29% 7%, 94.5% 7%, 100% 26%, 97.5% 76%, 93% 100%, 18% 100%, 17% 96%, 5% 96%);
+  position: relative;
+  isolation: isolate;
+  display: inline-grid;
+  grid-template-columns: minmax(0, 1fr) 23%;
   align-items: center;
-  gap: clamp(10px, 1vw, 18px);
-  min-height: 46px;
-  padding: 6px 9px 6px clamp(12px, 1vw, 18px);
-  border-radius: 6px 9px 7px 5px;
-  background: var(--folder-paper);
+  width: clamp(246px, 23vw, 410px);
+  aspect-ratio: 4.1;
+  padding: 6px 10px 10px 16px;
+  background: transparent;
   color: var(--folder-ink);
-  box-shadow: 3px 4px 0 var(--archive-orange);
-  font-size: clamp(13px, 1.25vw, 20px);
-  font-weight: 900;
-  line-height: 1.2;
+}
+
+.folder-guide::before,
+.folder-guide::after {
+  position: absolute;
+  clip-path: var(--guide-outline);
+  content: '';
+}
+
+.folder-guide::before {
+  z-index: -2;
+  inset: 4px 0 0 1px;
+  background: linear-gradient(112deg, var(--folder-back), var(--archive-orange) 40%);
+}
+
+.folder-guide::after {
+  z-index: -1;
+  inset: 0 2px 6px 0;
+  background: var(--folder-ink);
+}
+
+.folder-guide-face {
+  position: absolute;
+  z-index: 0;
+  inset: 6px 8px 11px 7px;
+  clip-path: var(--guide-outline);
+  background: var(--archive-cream);
+}
+
+.folder-guide-face::before {
+  position: absolute;
+  top: 8%;
+  left: 10%;
+  width: 11%;
+  height: clamp(4px, .4vw, 7px);
+  background: repeating-linear-gradient(90deg, var(--archive-orange) 0 24%, transparent 24% 35%);
+  transform: skewX(-37deg);
+  content: '';
+}
+
+.folder-guide-face::after {
+  position: absolute;
+  inset: 0 0 0 72%;
+  clip-path: polygon(30% 0, 100% 0, 100% 100%, 0 100%);
+  background: linear-gradient(114deg, var(--archive-orange) 0 32%, var(--folder-ink) 33%);
+  content: '';
+}
+
+.folder-guide-label {
+  z-index: 1;
+  justify-self: center;
+  font-size: clamp(16px, 1.73vw, 29px);
+  font-weight: 950;
+  line-height: 1;
   white-space: nowrap;
-  transform: rotate(-2deg);
+  transform: skewX(-7deg);
 }
 
 .folder-guide-arrow {
-  display: grid;
-  width: 31px;
-  height: 31px;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--folder-ink);
-  color: var(--folder-paper);
-  font-size: 22px;
-  line-height: 1;
+  z-index: 1;
+  justify-self: center;
+  width: clamp(23px, 2.6vw, 45px);
+  aspect-ratio: 1.42;
+  clip-path: polygon(0 36%, 67% 36%, 45% 0, 67% 0, 100% 50%, 67% 100%, 45% 100%, 67% 64%, 0 64%);
+  background: var(--archive-cream);
 }
 
 .folder-guide:focus-visible { outline: 2px solid var(--folder-paper); outline-offset: 7px; }
-.folder-guide:active { transform: translate(2px, 2px) rotate(-2deg); }
+.folder-guide:active { transform: translateY(2px); }
 
 @media (hover: hover) {
-  .folder-guide:hover { background: var(--archive-cream); box-shadow: 4px 5px 0 var(--archive-orange); }
+  .folder-guide:hover .folder-guide-face { background: var(--folder-paper); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -49,7 +99,7 @@
     animation: folder-guide-nudge .55s ease-in-out 2;
   }
   @keyframes folder-guide-nudge {
-    50% { transform: translate(3px, 2px) rotate(8deg); }
+    50% { transform: translateX(4px); }
   }
 }
 
