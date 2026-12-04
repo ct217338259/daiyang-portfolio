@@ -85,6 +85,7 @@
   aspect-ratio: 1.42;
   clip-path: polygon(0 36%, 67% 36%, 45% 0, 67% 0, 100% 50%, 67% 100%, 45% 100%, 67% 64%, 0 64%);
   background: var(--archive-cream);
+  rotate: 90deg;
 }
 
 .folder-guide:focus-visible { outline: 2px solid var(--folder-paper); outline-offset: 7px; }
@@ -99,7 +100,7 @@
     animation: folder-guide-nudge .55s ease-in-out 2;
   }
   @keyframes folder-guide-nudge {
-    50% { transform: translateX(4px); }
+    50% { translate: 0 4px; }
   }
 }
 
