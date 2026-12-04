@@ -1,0 +1,108 @@
+.video-entry-anchor {
+  position: relative;
+  display: inline-flex;
+}
+
+.header .video-entry-button,
+#mobile-page .video-entry-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding-inline: 14px;
+  border: 1px solid #ffc987;
+  border-radius: 6px;
+  background: #efad68;
+  color: #17120c;
+  font-weight: 700;
+  text-shadow: none;
+  white-space: nowrap;
+}
+
+.header .video-entry-button:hover,
+#mobile-page .video-entry-button:hover {
+  background: #ffd098;
+  opacity: 1;
+}
+
+.video-entry-icon {
+  font-size: .72em;
+}
+
+.video-entry-guide {
+  position: absolute;
+  z-index: 1;
+  top: calc(100% + 10px);
+  right: 0;
+  display: flex;
+  align-items: center;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  min-height: 44px;
+  padding-inline-start: 12px;
+  border: 1px solid #eaa761;
+  border-radius: 7px;
+  background: #151e2d;
+  color: #fff0d9;
+  box-shadow: 0 4px 16px #0006;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-shadow: none;
+}
+
+.video-entry-guide::before {
+  position: absolute;
+  top: -6px;
+  right: 24px;
+  width: 10px;
+  height: 10px;
+  border-top: 1px solid #eaa761;
+  border-left: 1px solid #eaa761;
+  background: inherit;
+  transform: rotate(45deg);
+  content: '';
+}
+
+#mobile-page .video-entry-guide {
+  right: auto;
+  left: 0;
+}
+
+#mobile-page .mobile-actions:has(.video-entry-guide) {
+  padding-bottom: 52px;
+}
+
+#mobile-page .video-entry-guide::before {
+  right: auto;
+  left: 30px;
+}
+
+.video-entry-guide-close {
+  display: grid;
+  width: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  place-items: center;
+  padding: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #fff0d9;
+  font-size: 19px;
+}
+
+.video-entry-guide-close:hover {
+  color: #ffc987;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .video-entry-anchor:has(.video-entry-guide) .video-entry-button {
+    animation: video-entry-pulse .7s ease-out 2;
+  }
+
+  @keyframes video-entry-pulse {
+    0% { box-shadow: 0 0 0 0 #ffc987a8; }
+    100% { box-shadow: 0 0 0 9px #ffc98700; }
+  }
+}

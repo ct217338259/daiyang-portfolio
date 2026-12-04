@@ -106,14 +106,6 @@ body.is-mobile-flow {
   font-size: .875rem;
 }
 
-.mobile-intro .mobile-actions a:first-child {
-  background: var(--mobile-paper);
-  color: #111927;
-  border-radius: 6px;
-  padding-inline: 14px;
-  font-weight: 700;
-}
-
 .mobile-section {
   padding-block: 27px 34px;
   border-top: 1px solid var(--mobile-line);

@@ -1991,6 +1991,7 @@ body.is-touch-layout .player-action-row :is(button,.player-original) { padding-i
 
 </style>
   <link data-source="mobile-page.css" rel="stylesheet" href="mobile-page.css">
+  <link data-source="video-entry-guide.css" rel="stylesheet" href="video-entry-guide.css">
 </head>
 <body class="scroll-folder site-editorial intro2-hero main3-story" data-story-phase="intro" data-mode="intro">
   <button class="skip-link" data-progress="0.50" type="button">跳到作品</button>
@@ -2178,7 +2179,12 @@ body.is-touch-layout .player-action-row :is(button,.player-original) { padding-i
         <button data-progress="1" data-site-chapter="contact">联系我</button>
       </div>
     </nav>
-    <div class="header-actions"><button class="contact-nav" data-progress="0.50">看作品 ↗</button><button id="enter-landscape" type="button" class="landscape-button" aria-label="横屏浏览"><span aria-hidden="true">⤢</span><span class="landscape-label">横屏</span></button></div>
+    <div class="header-actions">
+      <div class="video-entry-anchor">
+        <button class="contact-nav video-entry-button" id="video-entry-desktop" type="button" aria-haspopup="dialog" aria-controls="archive-dialog"><span class="video-entry-icon" aria-hidden="true">▶</span>看作品视频</button>
+      </div>
+      <button id="enter-landscape" type="button" class="landscape-button" aria-label="横屏浏览"><span aria-hidden="true">⤢</span><span class="landscape-label">横屏</span></button>
+    </div>
     <span id="landscape-hint" class="landscape-hint" role="status" hidden></span>
   </header>
 
@@ -2256,7 +2262,9 @@ body.is-touch-layout .player-action-row :is(button,.player-original) { padding-i
         <p>AIGC 视频、视觉设计与后期制作</p>
         <figure class="mobile-hero-art"></figure>
         <div class="mobile-actions">
-          <a href="#mobile-folder">看作品 <span aria-hidden="true">↓</span></a>
+          <div class="video-entry-anchor">
+            <a class="video-entry-button" id="video-entry-mobile" href="#mobile-folder"><span class="video-entry-icon" aria-hidden="true">▶</span>看作品视频</a>
+          </div>
           <a href="media/resume.pdf" target="_blank" rel="noopener">查看简历 <span aria-hidden="true">↗</span></a>
         </div>
       </section>
@@ -2277,6 +2285,13 @@ body.is-touch-layout .player-action-row :is(button,.player-original) { padding-i
       </section>
     </main>
   </div>
+
+  <template id="video-entry-guide-template">
+    <div class="video-entry-guide">
+      <span id="video-entry-guide-copy">点这里看完整成片</span>
+      <button class="video-entry-guide-close" type="button" aria-label="关闭视频指引">×</button>
+    </div>
+  </template>
 
   <script data-source="resume-data.js">
 'use strict';
@@ -3250,5 +3265,6 @@ window.DY_DESIGNS={
 </script>
   <script data-source="scroll-float-text.js" src="scroll-float-text.js"></script>
   <script data-source="mobile-page.js" src="mobile-page.js"></script>
+  <script data-source="video-entry-guide.js" src="video-entry-guide.js"></script>
 </body>
 </html>
