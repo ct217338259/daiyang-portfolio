@@ -9,7 +9,7 @@ const videoPartBytes = 4 * 1024 * 1024;
 const introPath = 'media/scene-art/intro-motion-1080.mp4';
 const sceneVideos = new Set([
   introPath,
-  'media/scene-art/timeline-desktop.mp4',
+  'media/main3-linear.mp4',
   'media/scene-art/timeline-mobile.mp4',
   'media/scene-art/contact-desktop.mp4',
   'media/scene-art/contact-mobile.mp4',
