@@ -3233,6 +3233,36 @@ window.DY_DESIGNS={
       '<li><strong>'+esc(label)+'</strong><span>'+esc(description)+'</span></li>'
     ).join('')+'</ul>';
   }
+  function bindScreenplay(details){
+    if(!details)return;
+    const slot=details.querySelector('.spread-screenplay-content');
+    const standalone=details.querySelector('a');
+    const status=slot.querySelector('[role="status"]');
+    let loaded=false,loading=false;
+    details.addEventListener('toggle',async()=>{
+      if(!details.open||loaded||loading)return;
+      loading=true;
+      status.textContent='正在加载剧本…';
+      try{
+        const response=await fetch(standalone.href);
+        if(!response.ok)throw new Error('Screenplay HTTP '+response.status);
+        const parsed=new DOMParser().parseFromString(await response.text(),'text/html');
+        const script=parsed.querySelector('main[data-screenplay]');
+        if(!script?.querySelector('.script-scene'))throw new Error('Invalid screenplay document');
+        for(const heading of script.querySelectorAll('h1,h2')){
+          const replacement=document.createElement(heading.tagName==='H1'?'h3':'h4');
+          replacement.textContent=heading.textContent;
+          heading.replaceWith(replacement);
+        }
+        slot.replaceChildren(...script.children);
+        loaded=true;
+      }catch{
+        status.textContent='剧本暂时无法加载。可收起后重试，或打开独立阅读页。';
+      }finally{
+        loading=false;
+      }
+    });
+  }
   let selected=null,returnFocus=null;
   function family(){return works.filter(w=>w.category===selected.category);}
   function render(item){
@@ -3240,13 +3270,17 @@ window.DY_DESIGNS={
     selected=item;const board=data[item.id],known=board.project,index=family().findIndex(w=>w.id===item.id);
     const credit=item.series?'':'<p class="spread-credit">'+(known?'本人负责：脚本 / 分镜 / 生图 / 视频生成 / 剪辑 / 特效 / 声音':'作品为本人创作。')+'</p>';
     const outcome=board.outcome;
+    const screenplayMarkup=window.DY_SCREENPLAY_IDS?.has(item.id)
+      ? `<details class="spread-screenplay"><summary><span class="screenplay-open-label">查看剧本</span><span class="screenplay-close-label">收起剧本</span></summary><div class="spread-screenplay-content"><p role="status">正在加载剧本…</p></div><a href="screenplays/${esc(item.id)}.html" target="_blank" rel="noopener">独立阅读页 ↗</a></details>`
+      : '';
     const outcomeMarkup=outcome?[
       '<div class="spread-outcome">',
       '<dt>'+esc(outcome.label)+'</dt>',
       '<dd><strong>'+esc(outcome.headline)+'</strong><p>'+esc(outcome.detail)+'</p></dd>',
       '</div>'
     ].join(''):'';
-    content.innerHTML=`<article class="project-spread is-active"><header class="spread-heading"><div><p class="chapter-kicker">03 / FILM ARCHIVE · ${esc(item.categoryLabel)}</p><h2 id="film-board-title">${esc(known?.title||item.title)}</h2></div><p>${esc(known?.type||item.categoryLabel+'影像')}<br>${known?'正式客户项目'+(known.id==='effects'?'合集':'')+' · 全流程独立完成':item.series?'系列选集 · 完整成片':'已收录成片 · 独立创作'}</p></header><div class="spread-main"><div class="spread-film"><button class="spread-play" id="film-board-play" type="button" aria-label="有声观看 ${esc(item.title)}"><img src="${esc(item.poster)}" alt=""><span class="spread-play-label"><span>↗</span>查看作品</span><span class="spread-preview-state">作品封面</span></button><div class="spread-shot-strip">${board.shots.map((s,i)=>`<button type="button" data-board-shot="${i}" aria-label="从${esc(s.title)}有声播放"><img src="${esc(s.image)}" alt="${esc(s.title)}，原成片画面"><span>${esc(s.title)} ↗</span></button>`).join('')}</div><p class="film-board-frame-note">关键画面来自原成片</p></div><aside class="spread-story"><p class="spread-statement">${esc(board.line)}</p><p class="spread-description">${esc(board.summary)}</p><dl>${outcomeMarkup}<div><dt>制作重点</dt><dd>${detailList(board.focus)}</dd></div><div><dt>制作与呈现</dt><dd>${detailList(board.method)}</dd></div></dl><button class="spread-case" id="film-board-more" type="button">${known?'打开完整制作案例':'打开完整成片'}<span>↗</span></button>${credit}</aside></div></article>`;
+    content.innerHTML=`<article class="project-spread is-active"><header class="spread-heading"><div><p class="chapter-kicker">03 / FILM ARCHIVE · ${esc(item.categoryLabel)}</p><h2 id="film-board-title">${esc(known?.title||item.title)}</h2></div><p>${esc(known?.type||item.categoryLabel+'影像')}<br>${known?'正式客户项目'+(known.id==='effects'?'合集':'')+' · 全流程独立完成':item.series?'系列选集 · 完整成片':'已收录成片 · 独立创作'}</p></header><div class="spread-main"><div class="spread-film"><button class="spread-play" id="film-board-play" type="button" aria-label="有声观看 ${esc(item.title)}"><img src="${esc(item.poster)}" alt=""><span class="spread-play-label"><span>↗</span>查看作品</span><span class="spread-preview-state">作品封面</span></button><div class="spread-shot-strip">${board.shots.map((s,i)=>`<button type="button" data-board-shot="${i}" aria-label="从${esc(s.title)}有声播放"><img src="${esc(s.image)}" alt="${esc(s.title)}，原成片画面"><span>${esc(s.title)} ↗</span></button>`).join('')}</div><p class="film-board-frame-note">关键画面来自原成片</p></div><aside class="spread-story"><p class="spread-statement">${esc(board.line)}</p><p class="spread-description">${esc(board.summary)}</p>${screenplayMarkup}<dl>${outcomeMarkup}<div><dt>制作重点</dt><dd>${detailList(board.focus)}</dd></div><div><dt>制作与呈现</dt><dd>${detailList(board.method)}</dd></div></dl><button class="spread-case" id="film-board-more" type="button">${known?'打开完整制作案例':'打开完整成片'}<span>↗</span></button>${credit}</aside></div></article>`;
+    bindScreenplay(content.querySelector('.spread-screenplay'));
     const play=document.getElementById('film-board-play');
     window.DYPortfolio.bindHoverPreview(play,play,item);
     play.addEventListener('click',()=>window.DYPortfolio.openPlayer(selected));

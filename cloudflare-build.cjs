@@ -2,6 +2,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { createHash } = require('node:crypto');
 const { minify } = require('html-minifier-terser');
+const writeScreenplays = require('./write-screenplays.cjs');
 
 const output = path.resolve(process.argv[2] || 'dist');
 const maxAssetBytes = 25 * 1024 * 1024;
@@ -90,6 +91,8 @@ function copyMedia(directory) {
 async function build() {
   writeAsset('mobile-video-worker.js', fs.readFileSync('mobile-video-worker.js'));
   copyMedia('media');
+  const screenplayIds = [...writeScreenplays(index, writeAsset)];
+  index = index.replace('</head>', `<script>window.DY_SCREENPLAY_IDS=new Set(${JSON.stringify(screenplayIds)});</script></head>`);
   const html = await minify(index, {
     collapseWhitespace: true,
     conservativeCollapse: true,
